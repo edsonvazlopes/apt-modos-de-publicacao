@@ -1,0 +1,5634 @@
+﻿% ============================================================
+% APOSTILA — MODOS DE PUBLICAÇÃO
+% Técnico em Informática para Internet — UC4
+% Professor Edson Vaz Lopes
+% ============================================================
+
+\documentclass[12pt,a4paper]{article}
+
+%% Codificação e fontes
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+
+%% Layout
+\usepackage{geometry}
+\geometry{top=3cm, bottom=2.5cm, left=3cm, right=2.5cm}
+
+%% Tipografia
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{setspace}
+\onehalfspacing
+
+%% Espaçamento entre parágrafos
+\usepackage{parskip}
+\setlength{\parskip}{0.8em}
+
+%% Listas
+\usepackage{enumitem}
+
+%% Tabelas
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+
+%% Cores
+\usepackage{xcolor}
+\definecolor{mutedgray}{HTML}{6B7280}
+\definecolor{codebg}{HTML}{F3F4F6}
+
+%% Símbolos
+\usepackage{amssymb}
+
+%% Cabeçalho e rodapé
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize Técnico em Informática para Internet}
+\fancyhead[R]{\footnotesize UC4 -- Modos de Publicação}
+\fancyfoot[L]{\footnotesize Professor Edson Vaz Lopes}
+\fancyfoot[C]{\thepage}
+\fancyfoot[R]{\includegraphics[height=0.6cm]{img/logoSenac_Cinza.png}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%% Hiperlinks
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+%% Imagens
+\usepackage{graphicx}
+\graphicspath{{./img/}}
+
+%% Código fonte
+\usepackage{listings}
+\lstset{
+    frame=none,
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    tabsize=2,
+    captionpos=b,
+    xleftmargin=1em,
+    xrightmargin=1em,
+    literate={á}{{\'a}}1 {à}{{\`a}}1 {ã}{{\~a}}1 {â}{{\^a}}1 {é}{{\'e}}1 {ê}{{\^e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ô}{{\^o}}1 {õ}{{\~o}}1 {ú}{{\'u}}1 {ü}{{\"u}}1 {ç}{{\c{c}}}1 {Á}{{\'A}}1 {À}{{\`A}}1 {Ã}{{\~A}}1 {Â}{{\^A}}1 {É}{{\'E}}1 {Ê}{{\^E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ô}{{\^O}}1 {Õ}{{\~O}}1 {Ú}{{\'U}}1 {Ç}{{\c{C}}}1
+}
+
+%% ============================================================
+%% COMANDOS PERSONALIZADOS
+%% ============================================================
+
+%% Seção estilizada
+\newcommand{\secao}[1]{%
+    \vspace{1em}%
+    \noindent\textbf{\large #1}%
+    \par\vspace{0.4em}%
+}
+
+%% Subseção estilizada
+\newcommand{\subsecao}[1]{%
+    \vspace{0.6em}%
+    \noindent\textbf{#1}%
+    \par\vspace{0.3em}%
+}
+
+%% Capítulo
+\newcommand{\capitulo}[2]{%
+    \section*{\huge #1 \\[0.2cm] \large #2}%
+    \addcontentsline{toc}{section}{#1 -- #2}%
+}
+
+%% Observação / importante
+\newcommand{\obs}{%
+    \noindent\textcolor{red}{$\blacksquare$ Importante:}%
+}
+
+%% Dica
+\newcommand{\dica}{%
+    \noindent\textcolor{mutedgray}{$\blacktriangleright$ Dica:}%
+}
+
+%% Importante com texto
+\newcommand{\importante}[1]{%
+    \vspace{0.5em}%
+    \noindent\textcolor{red}{$\blacksquare$ Importante:} #1%
+    \vspace{0.5em}%
+}
+
+%% ============================================================
+%% INÍCIO DO DOCUMENTO
+%% ============================================================
+
+\begin{document}
+
+%% ============================================================
+%% CAPA
+%% ============================================================
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+
+    \includegraphics[width=0.5\textwidth]{img/logoSenac_Colorido.png}\par
+    \vspace{2cm}
+
+    {\Huge\bfseries APOSTILA INTRODUTÓRIA\par}
+    \vspace{0.5cm}
+    {\Huge\bfseries MODOS DE PUBLICAÇÃO\par}
+    \vspace{0.8cm}
+    {\Large Sites, Apps e Sistemas Web\par}
+    \vspace{0.5cm}
+    {\large Conceitos, principais formas de publicação, deploy automático, GitHub Actions e VPS\par}
+    \vspace{1.5cm}
+
+    \rule{\textwidth}{0.5pt}\par
+    \vspace{1cm}
+
+    {\large Material didático para estudantes de primeira fase do curso técnico em TI\par}
+    \vspace{0.5cm}
+    {\large Esta apostila apresenta, de forma simples e objetiva, os principais modos de publicação de sites, aplicações e sistemas web, organizados por ordem de dificuldade.\par}
+    {\large O material aborda desde publicações manuais até fluxos mais avançados com automação, servidores VPS, Docker e GitHub Actions.\par}
+
+    \vspace{2cm}
+    \rule{\textwidth}{0.5pt}\par
+    \vspace{1cm}
+
+    {\Large\textbf{Professor Edson Vaz Lopes}\par}
+    \vspace{0.3cm}
+    {\Large 2026\par}
+
+    \vfill
+
+    {\footnotesize Este material é de uso didático e pode ser reproduzido para fins educacionais, desde que mantida a atribuição ao autor.\par}
+\end{titlepage}
+
+%% ============================================================
+%% SUMÁRIO
+%% ============================================================
+\newpage
+\tableofcontents
+\newpage
+
+%% ============================================================
+%% CHECKLIST DE PRÉ-PUBLICAÇÃO
+%% ============================================================
+\section*{Antes de começar: ações antes de publicar}
+\addcontentsline{toc}{section}{Antes de começar: ações antes de publicar}
+
+Antes de mergulhar nos capítulos, tenha em mente que publicar uma aplicação web envolve mais do que apenas enviar arquivos para um servidor. É um processo que exige planejamento, organização e atenção a detalhes.
+
+A seguir, uma lista de ações recomendadas \textbf{antes de publicar} qualquer projeto:
+
+\subsubsection*{Checklist de pré-publicação}
+
+\begin{itemize}
+    \item[] $\square$ \textbf{Definir o tipo de projeto} — é um site estático, um app front-end ou um sistema com back-end?
+    \item[] $\square$ \textbf{Organizar a estrutura de pastas} — arquivos separados por tipo (css, js, img, pages)
+    \item[] $\square$ \textbf{Testar localmente} — o projeto funciona sem erros no navegador e no console?
+    \item[] $\square$ \textbf{Remover arquivos desnecessários} — pastas de rascunho, arquivos temporários, node\_modules
+    \item[] $\square$ \textbf{Configurar variáveis de ambiente} — senhas, chaves de API, URLs de banco não devem ficar no código
+    \item[] $\square$ \textbf{Verificar links e imagens} — todos os recursos carregam corretamente?
+    \item[] $\square$ \textbf{Escrever um README} — documentar o propósito, as tecnologias e como executar o projeto
+    \item[] $\square$ \textbf{Escolher o modo de publicação} — manual, GitHub Pages, VPS, plataforma com deploy automático?
+    \item[] $\square$ \textbf{Providenciar domínio e hospedagem} — se for o caso
+    \item[] $\square$ \textbf{Preparar páginas obrigatórias} — 404, política de privacidade, termos de uso
+    \item[] $\square$ \textbf{Fazer backup do projeto} — antes de qualquer publicação
+\end{itemize}
+
+\dica{} Este checklist será retomado ao longo da apostila. Cada capítulo abordará um ou mais itens com mais profundidade.
+
+\newpage
+
+%% ============================================================
+%% PARTE I — ANTES DE PUBLICAR
+%% ============================================================
+\part*{Parte I — Antes de publicar}
+\addcontentsline{toc}{part}{Parte I — Antes de publicar}
+
+%% ============================================================
+%% CAPÍTULO 1
+%% ============================================================
+\newpage
+\capitulo{Capítulo 1}{O que é publicar uma aplicação web?}
+
+\secao{Objetivo do capítulo}
+Entender o que significa publicar uma aplicação web e conhecer os conceitos fundamentais que envolvem esse processo.
+
+\secao{1.1 Ambiente local vs. ambiente de produção}
+
+Quando você desenvolve uma aplicação no seu computador, ela roda em \textbf{ambiente local}. Você acessa via \texttt{http://localhost} e apenas você (ou quem estiver na sua rede) consegue visualizá-la.
+
+Quando você \textbf{publica} a aplicação, ela passa a rodar em \textbf{ambiente de produção}. Ela fica disponível na internet, acessível por qualquer pessoa através de uma \textbf{URL pública}.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Ambiente local} & \textbf{Ambiente de produção} \\
+\midrule
+Apenas no seu computador & Disponível na internet \\
+Acessado via \texttt{localhost} & Acessado via domínio ou IP \\
+Ideal para desenvolvimento & Ideal para usuários reais \\
+Sem preocupação com segurança externa & Exige cuidados com segurança \\
+Pode ser desligado a qualquer momento & Deve ficar online 24/7 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{1.2 Conceitos fundamentais}
+
+Antes de publicar, é importante conhecer alguns termos que aparecerão ao longo de toda a apostila.
+
+\subsecao{localhost}
+É o nome padrão que aponta para o próprio computador. Quando você inicia um servidor local, ele geralmente roda em \texttt{http://localhost:3000} (ou outra porta). É usado exclusivamente para desenvolvimento e testes.
+
+\subsecao{Servidor}
+É um computador (ou programa) que hospeda arquivos e os disponibiliza para acesso remoto. Pode ser:
+\begin{itemize}
+    \item Um \textbf{servidor local} (seu próprio computador durante o desenvolvimento)
+    \item Um \textbf{servidor remoto} (máquina contratada em um data center)
+    \item Um \textbf{servidor compartilhado} (vários sites no mesmo servidor — comum em hospedagens baratas)
+    \item Uma \textbf{VPS} (Virtual Private Server — servidor dedicado virtual com mais controle)
+\end{itemize}
+
+\subsecao{Hospedagem}
+É o serviço que cede espaço em um servidor para armazenar e publicar sua aplicação. Exemplos:
+\begin{itemize}
+    \item Hospedagem compartilhada (mais barata, menos controle)
+    \item VPS (mais cara, mais controle)
+    \item Plataformas especializadas como Netlify, Vercel, Render, Cloudflare Pages
+\end{itemize}
+
+\subsecao{Domínio}
+É o endereço que as pessoas digitam no navegador para acessar sua aplicação. Exemplos:
+\begin{itemize}
+    \item \texttt{churrosdavila.com.br}
+    \item \texttt{meusite.com}
+    \item \texttt{projeto.netlify.app}
+\end{itemize}
+O domínio aponta para o servidor onde sua aplicação está hospedada.
+
+\subsecao{URL pública}
+É o endereço completo que leva o usuário até sua aplicação. Exemplo:
+\begin{lstlisting}
+https://churrosdavila.com.br/cardapio.html
+\end{lstlisting}
+
+\subsecao{Site estático}
+É um site composto apenas por arquivos HTML, CSS e JS. Não há servidor processando requisições. O conteúdo é fixo (estático) até que alguém edite os arquivos manualmente.
+Exemplo: uma landing page de portfólio.
+
+\subsecao{App front-end}
+É uma aplicação que roda no navegador, geralmente construída com frameworks como React, Vue ou Angular. A lógica principal está no lado do cliente. Pode consumir dados de APIs externas.
+Exemplo: um catálogo de produtos que busca os dados de uma API.
+
+\subsecao{Sistema web com back-end}
+É uma aplicação que possui um servidor processando requisições. O servidor pode acessar banco de dados, autenticar usuários, processar formulários, etc.
+Exemplo: um sistema de pedidos com login, carrinho e banco de dados.
+
+\secao{1.3 A escada de dificuldade da publicação}
+
+Nem toda publicação é igual. Alguns modos são extremamente simples; outros exigem conhecimento técnico mais avançado.
+
+Esta apostila segue uma progressão natural, do mais simples ao mais complexo:
+
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+\textbf{Nível} & \textbf{Modo de publicação} & \textbf{Conhecimento necessário} \\
+\midrule
+1 & Publicação manual (upload no painel) & Básico \\
+2 & FTP/SFTP & Básico \\
+3 & GitHub Pages & Básico \\
+4 & Plataformas com deploy automático & Intermediário \\
+5 & GitHub Actions + GitHub Pages & Intermediário \\
+6 & GitHub Actions + FTP/SFTP & Intermediário \\
+7 & VPS sem Docker & Avançado \\
+8 & VPS com Docker & Avançado \\
+9 & VPS + Docker + Nginx + domínio & Avançado \\
+10 & VPS + Docker + GitHub Actions (CI/CD completo) & Avançado \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{1.4 Resumo do capítulo}
+\begin{itemize}
+    \item \textbf{Publicar} é tornar uma aplicação acessível na internet
+    \item Existe diferença entre ambiente local (desenvolvimento) e ambiente de produção
+    \item Conceitos como servidor, hospedagem, domínio e URL pública são a base da publicação
+    \item Sites estáticos, apps front-end e sistemas com back-end têm necessidades diferentes
+    \item Existe uma escada de dificuldade — comece pelo simples e avance conforme a necessidade
+\end{itemize}
+
+\secao{1.5 Exercícios propostos}
+\begin{enumerate}
+    \item \textbf{Explique com suas palavras} a diferença entre ambiente local e ambiente de produção.
+    \item \textbf{Pesquise} o preço de uma hospedagem compartilhada e de uma VPS. Anote as diferenças.
+    \item \textbf{Identifique} qual tipo de projeto você está desenvolvendo: site estático, app front-end ou sistema com back-end? Justifique.
+    \item \textbf{Crie uma tabela} comparando os modos de publicação da escada de dificuldade, indicando qual você acha mais adequado para cada tipo de projeto.
+\end{enumerate}
+
+\begin{flushright}
+\textcolor{mutedgray}{$\blacksquare$ Capítulo concluído. No próximo capítulo, vamos preparar o projeto antes de publicar.}
+\end{flushright}
+
+%% ============================================================
+%% CAPÍTULO 2
+%% ============================================================
+\newpage
+\capitulo{Capítulo 2}{Preparando o projeto para publicação}
+
+\secao{Objetivo do capítulo}
+Aprender a organizar um projeto web antes de publicá-lo, garantindo que ele esteja pronto para ir ao ar.
+
+\secao{2.1 Por que preparar o projeto?}
+
+Antes de escolher \textbf{onde} publicar, é preciso garantir que o projeto esteja \textbf{pronto} para ser publicado.
+
+Um projeto desorganizado pode causar:
+\begin{itemize}
+    \item Links quebrados
+    \item Recursos que não carregam (imagens, CSS, JS)
+    \item Exposição de senhas e chaves de API
+    \item Arquivos desnecessários ocupando espaço
+    \item Dificuldade para outros desenvolvedores entenderem o projeto
+\end{itemize}
+
+Preparar o projeto é um passo rápido que evita dores de cabeça depois.
+
+\secao{2.2 Estrutura de pastas}
+
+Uma estrutura organizada facilita a publicação e a manutenção.
+
+\textbf{Exemplo de estrutura recomendada:}
+
+\begin{lstlisting}
+churros-da-vila/
++-- public/
+|   +-- index.html
+|   +-- cardapio.html
+|   +-- css/
+|   |   +-- estilo.css
+|   +-- js/
+|   |   +-- script.js
+|   +-- img/
+|       +-- logo.png
+|       +-- banner.jpg
++-- server.js
++-- package.json
++-- README.md
+\end{lstlisting}
+
+\textbf{Regras básicas:}
+\begin{itemize}
+    \item Separe arquivos por tipo (css, js, img)
+    \item Mantenha arquivos públicos em uma pasta \texttt{public} ou \texttt{dist}
+    \item Deixe o arquivo principal (\texttt{index.html} ou \texttt{server.js}) na raiz do projeto
+    \item Evite pastas com nomes genéricos como \texttt{arquivos}, \texttt{teste}, \texttt{final}
+\end{itemize}
+
+\secao{2.3 Arquivos publicáveis vs. não publicáveis}
+
+Nem tudo que está na sua pasta de desenvolvimento precisa ir para o ar.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Publicáveis} & \textbf{Não publicáveis} \\
+\midrule
+HTML, CSS, JS & node\_modules \\
+Imagens otimizadas & Arquivos de rascunho \\
+Fontes & Arquivos de design (.psd, .fig) \\
+README.md & Arquivos de configuração local \\
+sitemap.xml & .env (contém senhas) \\
+robots.txt & Arquivos temporários \\
+favicon & Pastas de versão (v1, v2, final-final) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\importante{\texttt{node\_modules} \textbf{nunca} deve ser enviado para produção. Ele contém centenas ou milhares de arquivos desnecessários e pode conter vulnerabilidades. Use \texttt{npm install} no servidor ou durante o build.}
+
+\secao{2.4 Build}
+
+Muitos projetos modernos precisam de uma etapa de \textbf{build} (construção) antes de serem publicados.
+
+O build transforma o código de desenvolvimento em código otimizado para produção.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Tecnologia} & \textbf{Comando de build} & \textbf{Resultado} \\
+\midrule
+React (Vite) & \texttt{npm run build} & Gera pasta \texttt{dist/} \\
+Next.js & \texttt{npm run build} & Gera pasta \texttt{.next/} \\
+Vue (Vite) & \texttt{npm run build} & Gera pasta \texttt{dist/} \\
+Estático simples & Nenhum & O próprio HTML já é o resultado \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\dica{} A pasta gerada pelo build (geralmente \texttt{dist/} ou \texttt{build/}) é o que deve ser publicado.
+
+\secao{2.5 README}
+
+O \texttt{README.md} é a porta de entrada do seu projeto. Ele deve conter:
+\begin{itemize}
+    \item Nome do projeto
+    \item Descrição (para que serve?)
+    \item Tecnologias utilizadas
+    \item Como executar localmente
+    \item Link para a versão publicada (se já estiver no ar)
+    \item Autoria
+\end{itemize}
+
+\textbf{Exemplo:}
+
+\begin{lstlisting}
+# Churros da Vila
+
+Site institucional da Churros da Vila, com cardapio e pedidos online.
+
+## Tecnologias
+
+- HTML5, CSS3, JavaScript
+- Node.js com Express
+- SQLite
+
+## Como executar
+
+npm install
+npm start
+
+Acesse em http://localhost:3000
+
+## Publicacao
+
+Disponivel em: https://churrosdavila.com.br
+
+## Autoria
+
+Equipe de desenvolvimento -- Curso Tecnico em TI
+\end{lstlisting}
+
+\secao{2.6 Variáveis de ambiente}
+
+Informações sensíveis \textbf{nunca} devem ficar no código-fonte.
+
+\textbf{O que NÃO fazer:}
+
+\begin{lstlisting}
+// ERRADO -- senha exposta no codigo
+const conexao = mysql.createConnection({
+  host: "localhost",
+  user: "admin",
+  password: "minha-senha-secreta-123"
+});
+\end{lstlisting}
+
+\textbf{O que fazer:}
+
+\begin{lstlisting}
+// CORRETO -- usando variavel de ambiente
+const conexao = mysql.createConnection({
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD
+});
+\end{lstlisting}
+
+As variáveis de ambiente são definidas em um arquivo \texttt{.env} (que \textbf{não} vai para o repositório) ou configuradas diretamente no servidor/plataforma de hospedagem.
+
+\textbf{Exemplo de \texttt{.env}:}
+
+\begin{lstlisting}
+DB_HOST=localhost
+DB_USER=admin
+DB_PASSWORD=minha-senha-secreta-123
+\end{lstlisting}
+
+\textbf{Exemplo de \texttt{.gitignore}:}
+
+\begin{lstlisting}
+node_modules/
+.env
+dist/
+\end{lstlisting}
+
+\secao{2.7 Remoção de arquivos desnecessários}
+
+Antes de publicar, revise a pasta do projeto e remova:
+\begin{itemize}
+    \item Arquivos de rascunho (\texttt{rascunho.txt}, \texttt{teste.html})
+    \item Múltiplas versões do mesmo arquivo (\texttt{index-final.html}, \texttt{index-final-2.html})
+    \item Pastas de bibliotecas que podem ser instaladas via npm
+    \item Arquivos de configuração do editor (.vscode/, .idea/)
+    \item Imagens não utilizadas
+    \item Comentários de código grandes e desnecessários
+\end{itemize}
+
+\secao{2.8 Teste local}
+
+Antes de publicar, faça um teste local completo:
+\begin{enumerate}
+    \item Abra o projeto no navegador
+    \item Verifique se todas as páginas carregam
+    \item Teste todos os links e botões
+    \item Verifique o console do navegador (F12) — não devem aparecer erros
+    \item Teste em mais de um navegador (Chrome, Edge, Firefox)
+    \item Teste em mobile (use o modo responsivo do navegador)
+    \item Verifique se imagens e fontes carregam
+    \item Teste formulários e ações do usuário
+\end{enumerate}
+
+\secao{2.9 Exemplo prático: preparando o Churros da Vila}
+
+Vamos supor que a equipe do Churros da Vila desenvolveu o site e agora precisa prepará-lo para publicação.
+
+\textbf{Passo 1 — Organizar a estrutura}
+
+\begin{lstlisting}
+churros-da-vila/
++-- public/
+|   +-- index.html
+|   +-- cardapio.html
+|   +-- css/estilo.css
+|   +-- js/script.js
+|   +-- img/
++-- server.js
++-- package.json
++-- .env
++-- .gitignore
++-- README.md
+\end{lstlisting}
+
+\textbf{Passo 2 — Verificar o \texttt{.gitignore}}
+
+\begin{lstlisting}
+node_modules/
+.env
+\end{lstlisting}
+
+\textbf{Passo 3 — Testar localmente}
+
+\begin{lstlisting}
+npm install
+npm start
+# Acessar http://localhost:3000
+\end{lstlisting}
+
+\textbf{Passo 4 — Verificar console}
+
+Nenhum erro no console do navegador.
+
+\textbf{Passo 5 — Projeto pronto para publicação}
+
+\secao{2.10 Resumo do capítulo}
+\begin{itemize}
+    \item Um projeto bem organizado é mais fácil de publicar e manter
+    \item Separe arquivos publicáveis de não publicáveis
+    \item Utilize build quando necessário
+    \item Escreva um README claro
+    \item Nunca coloque senhas e chaves no código -- use variáveis de ambiente
+    \item Remova arquivos desnecessários antes de publicar
+    \item Teste localmente antes de ir para produção
+\end{itemize}
+
+\secao{2.11 Exercícios propostos}
+\begin{enumerate}
+    \item \textbf{Organize} a estrutura de pastas de um projeto seu seguindo o modelo apresentado.
+    \item \textbf{Crie} um arquivo \texttt{.gitignore} para um projeto Node.js que utiliza React.
+    \item \textbf{Explique} por que \texttt{node\_modules} não deve ser enviado para produção.
+    \item \textbf{Pesquise} sobre variáveis de ambiente em outra linguagem (Python, PHP, etc.) e compare com o exemplo em JavaScript.
+    \item \textbf{Pratique:} pegue um projeto antigo seu, remova arquivos desnecessários, organize as pastas e crie um README.
+\end{enumerate}
+
+\begin{flushright}
+\textcolor{mutedgray}{$\blacksquare$ Capítulo concluído. No próximo capítulo, vamos conhecer o kit mínimo que todo projeto publicado deve ter.}
+\end{flushright}
+
+%% ============================================================
+%% CAPÍTULO 3
+%% ============================================================
+\newpage
+\capitulo{Capítulo 3}{Kit mínimo de um projeto publicado}
+
+\secao{Objetivo do capítulo}
+Conhecer os elementos básicos que todo projeto publicado deve ter para ser mais completo, encontrável e confiável.
+
+\secao{3.1 Por que um kit mínimo?}
+
+Quando um projeto vai para o ar, ele passa a ser acessado por usuários reais, navegadores, mecanismos de busca e, eventualmente, por responsáveis legais.
+
+Um projeto publicado profissionalmente precisa conter alguns elementos básicos que:
+\begin{itemize}
+    \item \textbf{Orientam o usuário} -- páginas de erro, sobre, contato
+    \item \textbf{Ajudam buscadores} -- metadados, sitemap, robots.txt
+    \item \textbf{Protegem o projeto} -- política de privacidade, termos de uso
+    \item \textbf{Transmitem credibilidade} -- favicon, informações de autoria
+\end{itemize}
+
+\dica{} Este capítulo não ensina SEO avançado nem legislação digital. Ele apenas apresenta os elementos básicos que costumam acompanhar um site publicado profissionalmente.
+
+\secao{3.2 Página inicial (index.html)}
+
+É a porta de entrada do site. Deve conter:
+\begin{itemize}
+    \item Nome ou logotipo do projeto
+    \item Uma breve descrição do que é o site
+    \item Navegação para as demais páginas
+    \item Informações de contato (mínimas)
+\end{itemize}
+
+\textbf{Exemplo (Churros da Vila):}
+
+\begin{lstlisting}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Churros da Vila | Churros artesanais</title>
+  <meta name="description" content="Site oficial do Churros da Vila, com cardapio, informacoes e pedidos.">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header>
+    <img src="img/logo.png" alt="Churros da Vila">
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="cardapio.html">Cardapio</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Bem-vindo ao Churros da Vila</h1>
+    <p>Os melhores churros artesanais da regiao!</p>
+  </main>
+  <footer>
+    <p>&copy; 2026 Churros da Vila. Todos os direitos reservados.</p>
+  </footer>
+</body>
+</html>
+\end{lstlisting}
+
+\secao{3.3 Página sobre (sobre.html)}
+
+Apresenta o projeto e sua equipe. Deve conter:
+\begin{itemize}
+    \item Quem somos
+    \item Missão / propósito
+    \item Breve histórico
+\end{itemize}
+
+\textbf{Exemplo:}
+
+\begin{lstlisting}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Churros da Vila | Sobre</title>
+  <meta name="description" content="Conheca a historia do Churros da Vila.">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="cardapio.html">Cardapio</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Sobre o Churros da Vila</h1>
+    <p>O Churros da Vila nasceu em 2024, fruto do trabalho de uma equipe de estudantes do curso tecnico em TI. O projeto comecou como um trabalho da UC4 e cresceu para se tornar um site real de pedidos.</p>
+  </main>
+</body>
+</html>
+\end{lstlisting}
+
+\secao{3.4 Página de contato (contato.html)}
+
+Permite que usuários entrem em contato. Pode conter:
+\begin{itemize}
+    \item Formulário de contato (nome, e-mail, mensagem)
+    \item Endereço físico (se houver)
+    \item Redes sociais
+\end{itemize}
+
+\textbf{Exemplo de formulário:}
+
+\begin{lstlisting}
+<h2>Entre em contato</h2>
+<form action="/enviar-contato" method="POST">
+  <label for="nome">Nome:</label>
+  <input type="text" id="nome" name="nome" required>
+
+  <label for="email">E-mail:</label>
+  <input type="email" id="email" name="email" required>
+
+  <label for="mensagem">Mensagem:</label>
+  <textarea id="mensagem" name="mensagem" required></textarea>
+
+  <button type="submit">Enviar</button>
+</form>
+\end{lstlisting}
+
+\secao{3.5 Página 404 (404.html)}
+
+Quando um usuário tenta acessar uma página que não existe, o servidor deve exibir uma página 404 amigável.
+
+\textbf{Exemplo:}
+
+\begin{lstlisting}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Pagina nao encontrada -- Churros da Vila</title>
+</head>
+<body>
+  <main style="text-align: center; padding: 60px 20px;">
+    <h1>404</h1>
+    <p>Ops! Pagina nao encontrada.</p>
+    <p>O endereco que voce digitou nao existe ou foi removido.</p>
+    <a href="index.html">Voltar para o inicio</a>
+  </main>
+</body>
+</html>
+\end{lstlisting}
+
+\dica{} Uma boa página 404 ajuda o usuário a não desistir do site. Coloque links para páginas importantes.
+
+\secao{3.6 robots.txt}
+
+Arquivo que orienta os robôs de busca (Google, Bing, etc.) sobre quais páginas podem ou não ser indexadas.
+
+\textbf{Exemplo:}
+
+\begin{lstlisting}
+User-agent: *
+Allow: /
+
+Sitemap: https://churrosdavila.com.br/sitemap.xml
+\end{lstlisting}
+
+\dica{} Use \texttt{Disallow: /caminho} para bloquear páginas que não devem aparecer nos buscadores (como páginas de admin).
+
+\secao{3.7 sitemap.xml}
+
+Lista todas as páginas do site para ajudar os buscadores a encontrá-las.
+
+\textbf{Exemplo:}
+
+\begin{lstlisting}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://churrosdavila.com.br/</loc>
+  </url>
+  <url>
+    <loc>https://churrosdavila.com.br/cardapio.html</loc>
+  </url>
+  <url>
+    <loc>https://churrosdavila.com.br/sobre.html</loc>
+  </url>
+  <url>
+    <loc>https://churrosdavila.com.br/contato.html</loc>
+  </url>
+</urlset>
+\end{lstlisting}
+
+\secao{3.8 Metadados básicos}
+
+Metadados são informações que não aparecem diretamente na página, mas são lidos por navegadores e buscadores.
+
+\textbf{Exemplo no \texttt{<head>}:}
+
+\begin{lstlisting}
+<title>Churros da Vila | Cardapio e pedidos</title>
+<meta name="description" content="Site oficial do Churros da Vila, com cardapio, informacoes e pedidos de churros.">
+<meta name="author" content="Equipe Churros da Vila">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+\end{lstlisting}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Metadado} & \textbf{Função} \\
+\midrule
+\texttt{title} & Título que aparece na aba do navegador e nos resultados de busca \\
+\texttt{description} & Descrição que aparece nos resultados de busca \\
+\texttt{author} & Indica o autor/responsável pelo site \\
+\texttt{charset} & Define a codificação de caracteres (UTF-8) \\
+\texttt{viewport} & Garante que o site funcione bem em dispositivos móveis \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{3.9 Favicon}
+
+É o pequeno ícone que aparece na aba do navegador, ao lado do título.
+
+\textbf{Como adicionar:}
+
+\begin{enumerate}
+    \item Crie uma imagem quadrada (geralmente 32$\times$32 ou 16$\times$16 pixels)
+    \item Salve como \texttt{favicon.ico} na raiz da pasta pública
+    \item Referencie no \texttt{<head>}:
+\end{enumerate}
+
+\begin{lstlisting}
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+\end{lstlisting}
+
+\dica{} Existem geradores gratuitos de favicon online (como favicon.io).
+
+\secao{3.10 Política de privacidade}
+
+Documento que informa aos usuários como os dados pessoais são coletados, armazenados e utilizados.
+
+\textbf{Conteúdos mínimos:}
+\begin{itemize}
+    \item Quais dados são coletados (nome, e-mail, etc.)
+    \item Como os dados são utilizados
+    \item Com quem os dados são compartilhados
+    \item Como o usuário pode solicitar a exclusão dos dados
+    \item Informações de contato do responsável
+\end{itemize}
+
+\textbf{Exemplo simplificado:}
+
+\begin{lstlisting}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Politica de Privacidade -- Churros da Vila</title>
+</head>
+<body>
+  <main>
+    <h1>Politica de Privacidade</h1>
+    <p>O Churros da Vila coleta apenas os dados fornecidos
+    voluntariamente pelo usuario atraves do formulario de
+    contato (nome e e-mail).</p>
+    <p>Estes dados sao utilizados exclusivamente para responder
+    as solicitacoes do usuario e nao sao compartilhados com
+    terceiros.</p>
+    <p>Para solicitar a exclusao dos seus dados, entre em
+    contato pelo e-mail: contato@churrosdavila.com.br</p>
+    <p><em>Ultima atualizacao: junho de 2026.</em></p>
+  </main>
+</body>
+</html>
+\end{lstlisting}
+
+\secao{3.11 Termos ou regras de uso}
+
+Documento que estabelece as regras para uso do site.
+
+\textbf{Conteúdos mínimos:}
+\begin{itemize}
+    \item Objetivo do site
+    \item Direitos e deveres do usuário
+    \item Direitos e deveres do mantenedor
+    \item Limitação de responsabilidade
+    \item Condições gerais
+\end{itemize}
+
+\textbf{Exemplo simplificado:}
+
+\begin{lstlisting}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Termos de Uso -- Churros da Vila</title>
+</head>
+<body>
+  <main>
+    <h1>Termos de Uso</h1>
+    <p>Ao utilizar este site, o usuario declara estar de acordo
+    com os termos abaixo.</p>
+    <h2>Uso do conteudo</h2>
+    <p>Todo o conteudo deste site e protegido por direitos
+    autorais. E permitida a reproducao para fins educacionais,
+    desde que citada a fonte.</p>
+    <h2>Responsabilidades</h2>
+    <p>O Churros da Vila nao se responsabiliza por danos
+    decorrentes do uso inadequado das informacoes
+    disponibilizadas no site.</p>
+    <p><em>Ultima atualizacao: junho de 2026.</em></p>
+  </main>
+</body>
+</html>
+\end{lstlisting}
+
+\secao{3.12 Informações de autoria ou responsabilidade}
+
+Todo site publicado deve conter informações claras sobre quem é o responsável.
+
+\textbf{No rodapé do site:}
+
+\begin{lstlisting}
+<footer>
+  <p>&copy; 2026 Churros da Vila. Desenvolvido por equipe de
+  estudantes do Curso Tecnico em TI.</p>
+  <p><a href="privacidade.html">Politica de Privacidade</a> |
+  <a href="termos.html">Termos de Uso</a></p>
+</footer>
+\end{lstlisting}
+
+\secao{3.13 Exemplo completo: estrutura final do Churros da Vila}
+
+Aplicando tudo que vimos no capítulo, a pasta \texttt{public} do Churros da Vila deve conter:
+
+\begin{lstlisting}
+public/
++-- index.html
++-- cardapio.html
++-- sobre.html
++-- contato.html
++-- privacidade.html
++-- termos.html
++-- 404.html
++-- robots.txt
++-- sitemap.xml
++-- favicon.ico
++-- css/
+|   +-- estilo.css
++-- js/
+|   +-- script.js
++-- img/
+    +-- logo.png
+    +-- banner.jpg
+\end{lstlisting}
+
+\secao{3.14 Resumo do capítulo}
+\begin{itemize}
+    \item Um projeto publicado precisa ir além do funcional -- ele deve ser completo, encontrável e confiável
+    \item Páginas obrigatórias: inicial, sobre, contato, 404, privacidade e termos
+    \item \texttt{robots.txt} orienta buscadores
+    \item \texttt{sitemap.xml} lista as páginas do site
+    \item Metadados básicos melhoram a apresentação nos buscadores
+    \item Favicon dá identidade visual na aba do navegador
+    \item Política de privacidade e termos de uso transmitem seriedade e estão alinhados com boas práticas (e eventualmente com a lei)
+    \item Informações de autoria ou responsabilidade devem estar visíveis
+\end{itemize}
+
+\secao{3.15 Exercícios propostos}
+\begin{enumerate}
+    \item \textbf{Crie} a página 404 para um projeto seu. Personalize com uma mensagem amigável e links úteis.
+    \item \textbf{Gere} um \texttt{sitemap.xml} para um site com 5 páginas.
+    \item \textbf{Escreva} uma política de privacidade simplificada para um projeto fictício.
+    \item \textbf{Pesquise} o que é a LGPD (Lei Geral de Proteção de Dados) e relacione com os elementos apresentados neste capítulo.
+    \item \textbf{Desafio:} implemente todas as páginas do kit mínimo para o projeto Churros da Vila. Crie uma página HTML para cada uma.
+\end{enumerate}
+
+\begin{flushright}
+\textcolor{mutedgray}{$\blacksquare$ Capítulo concluído. Fim da Parte I. Na Parte II, vamos conhecer os modos de publicação, começando pelo mais simples: publicação manual por upload.}
+\end{flushright}
+
+%% ============================================================
+%% CAPÍTULO 4
+%% ============================================================
+\newpage
+\capitulo{Capítulo 4}{Mapa do mercado em 2026: onde publicar sites, apps e sistemas web}
+
+\secao{Objetivo do capítulo}
+Apresentar uma visão geral das principais categorias de serviços usados para publicar sites, apps e sistemas web em 2026, ajudando o estudante a entender o cenário antes de escolher um caminho.
+
+\secao{4.1 Por que conhecer o mercado de hospedagem e publicação?}
+
+Cada projeto tem necessidades diferentes. Um site estático simples (como a primeira versão do Churros da Vila, apenas HTML e CSS) pode ser publicado de graça em plataformas como GitHub Pages. Já um sistema com back-end e banco de dados (como a versão com pedidos do Churros da Vila) exige um servidor mais robusto.
+
+Conhecer o mercado ajuda a:
+\begin{itemize}
+    \item Escolher a opção mais adequada para cada projeto
+    \item Evitar gastar dinheiro com serviços que poderiam ser gratuitos
+    \item Evitar escolher um serviço gratuito que não atende às necessidades
+    \item Planejar a evolução do projeto conforme ele cresce
+\end{itemize}
+
+Este capítulo funciona como um \textbf{mapa}: ele mostra o terreno, as categorias de serviços e os nomes mais conhecidos em 2026. Os capítulos seguintes aprofundam cada modo de publicação.
+
+\secao{4.2 Cuidado: gratuito não significa ilimitado}
+
+Muitos serviços oferecem planos gratuitos. Mas ``gratuito'' pode significar coisas diferentes:
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Situação} & \textbf{Explicação} \\
+\midrule
+Gratuito permanente com limites & O serviço tem um nível gratuito que nunca expira, mas com recursos limitados \\
+Crédito temporário & O serviço oferece crédito para usar por um período (ex: 30 dias, 90 dias, 12 meses) \\
+Plano hobby & Plano gratuito para projetos pessoais, sem garantia de disponibilidade \\
+Uso gratuito até certo limite & Funciona de graça enquanto o projeto estiver dentro de limites de uso \\
+Serviço que pausa por inatividade & O serviço ``dorme'' se ninguém acessar por um tempo; ao receber requisição, ele acorda (pode demorar alguns segundos) \\
+Serviço que exige cartão para verificação & Pede dados de cartão mesmo no plano gratuito apenas para confirmar identidade \\
+Serviço que pode cobrar se ultrapassar limites & Se o projeto crescer além do plano gratuito, a cobrança pode começar automaticamente \\
+Serviço que muda regras com o tempo & O que é gratuito hoje pode deixar de ser no futuro \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\importante{Sempre leia os termos do serviço antes de usar. Nunca compartilhe dados de cartão sem entender as regras. O professor não deve obrigar alunos a usar cartão pessoal.}
+
+\secao{4.3 Hospedagem compartilhada}
+
+\textbf{O que é:} Serviço tradicional onde vários sites dividem o mesmo servidor. Cada site tem uma pasta dentro do servidor, com recursos limitados.
+
+\textbf{Serviços populares em 2026:}
+\begin{itemize}
+    \item Hostinger
+    \item HostGator
+    \item Locaweb
+    \item GoDaddy
+    \item KingHost
+    \item Umbler
+\end{itemize}
+
+\textbf{Melhor para:}
+\begin{itemize}
+    \item Sites simples (HTML, CSS, JS)
+    \item WordPress
+    \item Páginas institucionais
+    \item Portfólios
+    \item Hospedagem com painel de controle (cPanel, DirectAdmin)
+    \item Publicação via FTP/SFTP
+\end{itemize}
+
+\textbf{Limitações:}
+\begin{itemize}
+    \item Geralmente é paga (pode ter preço promocional inicial; renovação pode ser mais cara)
+    \item Pode não servir bem para aplicações Node.js/Express
+    \item Geralmente não oferece controle total do servidor
+    \item Pode não aceitar Docker
+    \item Recursos compartilhados: se outro site no mesmo servidor consumir muito, o seu pode ficar lento
+\end{itemize}
+
+\secao{4.4 Publicação de sites estáticos}
+
+\textbf{O que é:} Serviço que publica arquivos estáticos (HTML, CSS, JS) sem processamento no servidor.
+
+\textbf{Serviços populares em 2026:}
+\begin{itemize}
+    \item GitHub Pages
+    \item Cloudflare Pages
+    \item Netlify
+\end{itemize}
+
+\textbf{Melhor para:}
+\begin{itemize}
+    \item Sites HTML, CSS e JS puros
+    \item Documentação de projetos
+    \item Portfólios pessoais
+    \item Landing pages
+    \item Sites sem back-end
+\end{itemize}
+
+\textbf{Limitações:}
+\begin{itemize}
+    \item Não executa servidor (Express, PHP, Python)
+    \item GitHub Pages: apenas sites estáticos, sem build automático sem Actions
+    \item Planos gratuitos têm limites de largura de banda e armazenamento
+\end{itemize}
+
+\secao{4.5 Plataformas de front-end com deploy automático}
+
+\textbf{O que é:} Serviços que se conectam ao repositório Git e publicam automaticamente após cada push. Aceitam frameworks modernos como React, Vue e Next.js.
+
+\textbf{Serviços populares em 2026:}
+\begin{itemize}
+    \item Vercel
+    \item Cloudflare Pages
+    \item Netlify
+\end{itemize}
+
+\textbf{Fluxo típico:}
+
+\begin{lstlisting}
+git push
+  |
+plataforma detecta alteracao
+  |
+executa build (ex: npm run build)
+  |
+publica automaticamente
+\end{lstlisting}
+
+\textbf{Termos importantes:}
+\begin{itemize}
+    \item \textbf{Build command:} comando que gera os arquivos finais (ex: \texttt{npm run build})
+    \item \textbf{Output folder:} pasta onde o build gera os arquivos (ex: \texttt{dist}, \texttt{build})
+    \item \textbf{Deploy:} ato de publicar a versão mais recente
+    \item \textbf{Preview:} versão temporária para testar antes de publicar
+    \item \textbf{Domínio temporário:} URL gerada pela plataforma (ex: \texttt{projeto.vercel.app})
+\end{itemize}
+
+\textbf{Exemplo de configuração:}
+
+\begin{lstlisting}
+Build command: npm run build
+Output folder: dist
+\end{lstlisting}
+
+\textbf{Limitações:}
+\begin{itemize}
+    \item Plano gratuito pode ter limites de build por mês
+    \item Domínio personalizado pode exigir plano pago em alguns casos
+    \item Funcionalidades serverless podem ter limite de execução
+\end{itemize}
+
+\secao{4.6 Plataformas para back-end simples e APIs}
+
+\textbf{O que é:} Serviços que hospedam aplicações com servidor (back-end), como APIs em Node.js, Python ou outras linguagens.
+
+\textbf{Serviços populares em 2026:}
+\begin{itemize}
+    \item Render
+    \item Railway
+    \item Fly.io
+    \item Koyeb
+    \item Heroku
+\end{itemize}
+
+\textbf{Melhor para:}
+\begin{itemize}
+    \item Aplicações Express
+    \item APIs simples
+    \item Protótipos e MVPs
+    \item Back-end pequeno sem configurar VPS manualmente
+\end{itemize}
+
+\textbf{Limitações:}
+\begin{itemize}
+    \item Plano gratuito pode ter limite de tempo de execução
+    \item A aplicação pode ``dormir'' por inatividade (precisa de alguns segundos para ``acordar'')
+    \item Pode exigir cartão de crédito para verificação
+    \item Pode funcionar com créditos temporários
+    \item Pode haver cobrança se ultrapassar os limites do plano
+\end{itemize}
+
+\secao{4.7 Banco de dados como serviço}
+
+\textbf{O que é:} Serviço que gerencia o banco de dados para você, sem precisar instalar ou configurar manualmente.
+
+\textbf{Serviços populares em 2026:}
+\begin{itemize}
+    \item Supabase
+    \item Neon
+    \item Firebase
+    \item MongoDB Atlas
+    \item Turso
+    \item PlanetScale
+    \item Railway Database
+    \item Render Postgres
+\end{itemize}
+
+\textbf{Quando o Churros da Vila precisa:}
+Quando o Churros da Vila passa a salvar pedidos, precisa de banco de dados. Em vez de instalar PostgreSQL manualmente, a equipe pode usar um banco como serviço.
+
+\textbf{Conceitos importantes:}
+\begin{itemize}
+    \item \textbf{Banco gerenciado:} o provedor cuida da manutenção, backup e atualizações
+    \item \textbf{String de conexão:} endereço que a aplicação usa para se conectar ao banco
+    \item \textbf{Variável de ambiente:} lugar seguro para guardar a string de conexão
+    \item \textbf{Backup:} cópia dos dados para recuperação em caso de problemas
+\end{itemize}
+
+\textbf{Limitações:}
+\begin{itemize}
+    \item Plano gratuito geralmente tem limite de armazenamento
+    \item Pode pausar por inatividade em planos gratuitos
+    \item Pode perder dados se o plano gratuito for excedido
+    \item Alguns serviços exigem cartão de crédito
+\end{itemize}
+
+\secao{4.8 VPS e servidores virtuais}
+
+\textbf{O que é:} VPS (Virtual Private Server) é uma máquina virtual na nuvem. Você tem acesso root e controle total sobre o sistema.
+
+\textbf{Serviços populares em 2026:}
+\begin{itemize}
+    \item Oracle Cloud Infrastructure -- possui modalidade Always Free
+    \item AWS EC2 -- pode ter free tier com limites
+    \item Google Cloud Compute Engine -- pode ter créditos
+    \item Azure Virtual Machines -- pode ter free tier
+    \item DigitalOcean -- popular, geralmente pago
+    \item Linode (Akamai)
+    \item Hetzner
+    \item Vultr
+\end{itemize}
+
+\textbf{Melhor para:}
+\begin{itemize}
+    \item Projetos que exigem controle total do servidor
+    \item Sistemas com back-end e banco de dados
+    \item Aprendizado de Linux, SSH, Nginx e Docker
+    \item Publicação de aplicações reais
+\end{itemize}
+
+\textbf{Limitações:}
+\begin{itemize}
+    \item Exige conhecimento de Linux e administração de servidores
+    \item Responsabilidade pela segurança, atualizações e backup
+    \item Serviços pagos (alguns têm free tier com limites)
+    \item Pode exigir cartão de crédito para verificação
+    \item Recursos gratuitos podem variar por região e data
+\end{itemize}
+
+\dica{} A Oracle Cloud será usada como referência nos capítulos de VPS por sua modalidade Always Free, útil para aulas. Consulte o site oficial para verificar a disponibilidade atual.
+
+\secao{4.9 Containers e publicação com Docker}
+
+\textbf{O que é:} Docker empacota a aplicação e suas dependências em um container, garantindo que ela funcione da mesma forma em qualquer ambiente.
+
+\textbf{Docker normalmente aparece junto com:}
+\begin{itemize}
+    \item VPS (para rodar containers)
+    \item Serviços em nuvem
+    \item Deploy automatizado (GitHub Actions)
+    \item Ambientes mais próximos de produção
+\end{itemize}
+
+\textbf{Conceitos relacionados:}
+\begin{itemize}
+    \item \textbf{Dockerfile:} receita para construir a imagem
+    \item \textbf{docker-compose.yml:} define múltiplos containers
+    \item \textbf{Imagem:} modelo para criar containers
+    \item \textbf{Container:} ambiente isolado onde a aplicação roda
+    \item \textbf{Porta:} mapeamento entre a máquina e o container
+    \item \textbf{Volume:} local para dados persistentes
+    \item \textbf{Logs:} registro de eventos do container
+\end{itemize}
+
+\textbf{Limitações:}
+\begin{itemize}
+    \item Exige aprendizado de Docker e seus comandos
+    \item Imagens ocupam espaço em disco
+    \item Debug em containers pode ser mais complexo
+\end{itemize}
+
+\secao{4.10 Quadro comparativo dos serviços}
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+\textbf{Categoria} & \textbf{Serviços populares} & \textbf{Melhor para} & \textbf{Gratuito?} \\
+\midrule
+Hospedagem compartilhada & Hostinger, HostGator, Locaweb, GoDaddy, KingHost, Umbler & Sites simples, WordPress, portfólios & Geralmente pago \\
+Site estático & GitHub Pages, Cloudflare Pages, Netlify & HTML/CSS/JS, documentação, landing pages & Sim, com limites \\
+Front-end moderno & Vercel, Cloudflare Pages, Netlify & React, Vue, Next.js, deploy automático & Sim, com limites \\
+Back-end simples & Render, Railway, Fly.io, Koyeb, Heroku & Express, APIs, protótipos, MVPs & Sim, com limites \\
+Banco como serviço & Supabase, Neon, Firebase, MongoDB Atlas, Turso, PlanetScale, Railway DB, Render Postgres & Banco gerenciado sem instalação manual & Sim, com limites \\
+VPS & Oracle Cloud, AWS EC2, Google Cloud, Azure, DigitalOcean, Linode, Hetzner, Vultr & Controle total, back-end, Docker & Alguns têm free tier \\
+Docker em VPS & Mesmas VPSs + Docker instalado & Aplicações conteinerizadas, CI/CD & Depende da VPS \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{4.11 Como escolher a melhor opção para o projeto?}
+
+Use este guia de decisão rápida:
+
+\begin{lstlisting}
+Se o projeto e so HTML/CSS/JS:
+  -> use GitHub Pages, Cloudflare Pages ou Netlify
+
+Se e front-end moderno (React, Vue, Next.js):
+  -> use Vercel, Cloudflare Pages ou Netlify
+
+Se e um servidor Express simples:
+  -> use Render, Railway, Fly.io, Koyeb ou uma VPS
+
+Se precisa aprender a administrar um servidor:
+  -> use uma VPS
+
+Se precisa aprender Docker:
+  -> use uma VPS com Docker
+
+Se precisa de banco PostgreSQL sem instalar manualmente:
+  -> use Supabase ou Neon
+
+Se precisa de custo zero para aula:
+  -> priorize GitHub Pages, Cloudflare Pages, Netlify,
+     Vercel (Hobby), Supabase (Free), Neon (Free)
+     e Oracle Cloud (Always Free)
+\end{lstlisting}
+
+\importante{As condições de cada plano podem mudar. Consulte o site oficial do serviço antes de usar.}
+
+\secao{4.12 Resumo do capítulo}
+\begin{itemize}
+    \item Existem várias categorias de serviços para publicar aplicações web
+    \item ``Gratuito'' pode ter significados diferentes -- sempre leia os termos
+    \item Hospedagem compartilhada é tradicional, mas limitada
+    \item Sites estáticos podem ser publicados de graça em GitHub Pages, Cloudflare Pages e Netlify
+    \item Plataformas como Vercel, Netlify e Render oferecem deploy automático
+    \item Bancos como serviço (Supabase, Neon) facilitam o uso de banco sem instalação
+    \item VPS dá controle total, mas exige mais conhecimento
+    \item Docker empacota a aplicação para rodar em qualquer ambiente
+    \item A escolha depende do tipo de projeto, do orçamento e do objetivo de aprendizado
+\end{itemize}
+
+\secao{4.13 Exercícios propostos}
+\begin{enumerate}
+    \item \textbf{Pesquise} o plano gratuito de duas plataformas citadas neste capítulo e anote os limites de cada uma.
+    \item \textbf{Classifique} o projeto Churros da Vila em cada uma de suas versões: (a) site estático, (b) com Express, (c) com banco de dados. Qual serviço seria mais adequado para cada versão?
+    \item \textbf{Responda:} por que ``gratuito'' nem sempre significa que o serviço pode ser usado sem preocupações?
+    \item \textbf{Compare} hospedagem compartilhada e VPS. Quais as principais diferenças de controle, custo e responsabilidade?
+    \item \textbf{Desafio:} crie uma tabela com 3 serviços que você poderia usar para publicar um projeto hipotético seu, justificando a escolha de cada um.
+\end{enumerate}
+
+\begin{flushright}
+\textcolor{mutedgray}{$\blacksquare$ Capítulo concluído. Na Parte II, vamos explorar cada modo de publicação em detalhes, começando pelo mais simples: publicação manual por upload.}
+\end{flushright}
+
+%% ============================================================
+%% PARTE II — MODOS DE PUBLICAÇÃO
+%% ============================================================
+\newpage
+\part*{Parte II -- Modos de publicação}
+\addcontentsline{toc}{part}{Parte II -- Modos de publicação}
+
+%% ============================================================
+%% CAPÍTULO 5
+%% ============================================================
+\newpage
+\capitulo{Capítulo 5}{Publicação manual por upload}
+
+\secao{Objetivo do capítulo}
+Aprender o modo mais simples de publicar um site: fazer upload manual dos arquivos pelo painel de controle da hospedagem.
+
+\secao{5.1 O que é publicação manual?}
+
+Publicação manual é o processo de enviar os arquivos do site diretamente pelo painel de controle da hospedagem. É o modo mais simples e não requer ferramentas adicionais.
+
+\textbf{Fluxo básico:}
+
+\begin{lstlisting}
+computador local
+    | (upload pelo painel)
+painel da hospedagem (cPanel, DirectAdmin, etc.)
+    |
+site no ar
+\end{lstlisting}
+
+\secao{5.2 Quando usar este método}
+
+Indicado para:
+\begin{itemize}
+    \item Sites HTML, CSS e JS puros (estáticos)
+    \item Landing pages
+    \item Portfólios
+    \item Projetos sem back-end
+    \item Primeiro contato com publicação
+\end{itemize}
+
+\textbf{Não indicado para:}
+\begin{itemize}
+    \item Sistemas com back-end (Express, PHP com banco)
+    \item Projetos que exigem deploy frequente
+    \item Aplicações que precisam de automação
+\end{itemize}
+
+\secao{5.3 Pré-requisitos}
+
+\begin{enumerate}
+    \item Uma hospedagem contratada (compartilhada ou similar)
+    \item Acesso ao painel de controle (cPanel, DirectAdmin, etc.)
+    \item O projeto pronto e testado localmente (Capítulo 2)
+    \item Kit mínimo implementado (Capítulo 3)
+\end{enumerate}
+
+\secao{5.4 Passo a passo}
+
+\textbf{Passo 1 -- Fazer login no painel da hospedagem}
+
+Acesse o endereço fornecido pela hospedagem (ex: \texttt{https://meudominio.com.br/cpanel}) e faça login com usuário e senha.
+
+\textbf{Passo 2 -- Localizar o gerenciador de arquivos}
+
+No painel, procure por \textbf{File Manager} (Gerenciador de Arquivos). Geralmente está na seção \textbf{Files} ou \textbf{Arquivos}.
+
+\textbf{Passo 3 -- Navegar até a pasta pública}
+
+Entre na pasta \texttt{public\_html} ou \texttt{www}. Essa é a pasta que o servidor usa para servir os arquivos do site.
+
+\textbf{Passo 4 -- Fazer upload dos arquivos}
+
+Clique em \textbf{Upload} e selecione todos os arquivos da pasta \texttt{public} do seu projeto.
+
+\importante{Faça upload dos arquivos \textbf{individuais}, não de uma pasta compactada (a menos que o painel permita extrair ZIP).}
+
+\textbf{Passo 5 -- Verificar o resultado}
+
+Digite o domínio no navegador e confira se o site abriu corretamente.
+
+\secao{5.5 Exemplo prático: Churros da Vila}
+
+A equipe do Churros da Vila contratou uma hospedagem e agora vai publicar o site manualmente.
+
+\textbf{O que deve ser enviado para \texttt{public\_html}:}
+
+\begin{lstlisting}
+public_html/
++-- index.html
++-- cardapio.html
++-- sobre.html
++-- contato.html
++-- privacidade.html
++-- termos.html
++-- 404.html
++-- robots.txt
++-- sitemap.xml
++-- favicon.ico
++-- css/
+|   +-- estilo.css
++-- js/
+|   +-- script.js
++-- img/
+    +-- logo.png
+    +-- banner.jpg
+\end{lstlisting}
+
+Após o upload, o site estará disponível em \texttt{https://churrosdavila.com.br}.
+
+\secao{5.6 Vantagens e desvantagens}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Vantagens} & \textbf{Desvantagens} \\
+\midrule
+Simples e rápido & Manual -- qualquer alteração exige novo upload \\
+Não requer ferramentas externas & Não escala para projetos maiores \\
+Qualquer pessoa consegue fazer & Erro humano (esquecer de enviar um arquivo) \\
+Bom para aprendizado & Sem automação \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{5.7 Resumo do capítulo}
+\begin{itemize}
+    \item Publicação manual é enviar arquivos pelo painel da hospedagem
+    \item Funciona bem para sites estáticos simples
+    \item O passo a passo envolve: login $\rightarrow$ file manager $\rightarrow$ public\_html $\rightarrow$ upload
+    \item É um bom ponto de partida para aprender, mas tem limitações
+\end{itemize}
+
+\secao{5.8 Exercícios propostos}
+\begin{enumerate}
+    \item \textbf{Pesquise} o preço de uma hospedagem compartilhada que ofereça cPanel.
+    \item \textbf{Simule} o upload manual: crie uma pasta \texttt{public\_html} local, copie os arquivos de um projeto seu e liste quais arquivos iriam para o ar.
+    \item \textbf{Responda:} por que a pasta \texttt{node\_modules} não deve ser enviada para \texttt{public\_html}?
+    \item \textbf{Desafio:} se você tiver acesso a uma hospedagem, faça o upload manual de um site HTML simples e compartilhe o link.
+\end{enumerate}
+
+\begin{flushright}
+\textcolor{mutedgray}{$\blacksquare$ Capítulo concluído. No próximo capítulo, veremos como publicar usando FTP/SFTP.}
+\end{flushright}
+
+%% ============================================================
+%% CAPÍTULO 6
+%% ============================================================
+\newpage
+\capitulo{Capítulo 6}{Publicação por FTP/SFTP}
+
+\secao{Objetivo do capítulo}
+Aprender a publicar e atualizar arquivos de um site utilizando FTP ou SFTP, um modo prático para transferir arquivos entre o computador local e o servidor.
+
+\secao{6.1 O que é FTP/SFTP?}
+
+\textbf{FTP} (File Transfer Protocol) é um protocolo usado para transferir arquivos entre computadores em uma rede.
+
+\textbf{SFTP} (SSH File Transfer Protocol) é a versão segura do FTP, que utiliza criptografia SSH para proteger os dados durante a transferência.
+
+\importante{Hoje em dia, prefira sempre SFTP. O FTP tradicional não é criptografado e pode expor senhas e dados.}
+
+\secao{6.2 Quando usar FTP/SFTP}
+
+Indicado para:
+\begin{itemize}
+    \item Sites estáticos (HTML, CSS, JS)
+    \item Atualizações rápidas de arquivos individuais
+    \item Projetos que não têm deploy automático
+    \item Acesso a servidores que não oferecem painel gráfico
+\end{itemize}
+
+\secao{6.3 Conceitos importantes}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Termo} & \textbf{Significado} \\
+\midrule
+\textbf{Host} & Endereço do servidor (ex: \texttt{ftp.churrosdavila.com.br}) \\
+\textbf{Usuário} & Nome de usuário da hospedagem \\
+\textbf{Senha} & Senha de acesso \\
+\textbf{Porta} & Porta de conexão (FTP: 21, SFTP: 22) \\
+\textbf{Pasta pública} & Diretório onde os arquivos do site devem ser colocados (geralmente \texttt{public\_html} ou \texttt{www}) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{6.4 Ferramentas para FTP/SFTP}
+
+Existem várias ferramentas gratuitas:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Ferramenta} & \textbf{Sistema} & \textbf{Tipo} \\
+\midrule
+FileZilla & Windows, Linux, Mac & Cliente FTP/SFTP \\
+WinSCP & Windows & Cliente FTP/SFTP \\
+Cyberduck & Windows, Mac & Cliente FTP/SFTP \\
+VS Code (extensão SFTP) & Multiplataforma & Extensão para editor \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{6.5 Passo a passo com FileZilla}
+
+\textbf{Passo 1 -- Instalar o FileZilla}
+
+Baixe em \texttt{https://filezilla-project.org} e instale.
+
+\textbf{Passo 2 -- Configurar a conexão}
+
+Preencha os campos:
+\begin{itemize}
+    \item \textbf{Host:} \texttt{ftp.churrosdavila.com.br}
+    \item \textbf{Usuário:} seu usuário da hospedagem
+    \item \textbf{Senha:} sua senha
+    \item \textbf{Porta:} 22 (SFTP) ou 21 (FTP)
+\end{itemize}
+
+\textbf{Passo 3 -- Conectar}
+
+Clique em \textbf{Quickconnect} (Conexão rápida).
+
+\textbf{Passo 4 -- Navegar até a pasta pública}
+
+No lado direito (servidor remoto), navegue até \texttt{public\_html} ou \texttt{www}.
+
+\textbf{Passo 5 -- Enviar os arquivos}
+
+No lado esquerdo (computador local), selecione os arquivos do projeto. Arraste para o lado direito.
+
+\dica{} Você também pode arrastar arquivos \textbf{individuais} para atualizar apenas o que mudou.
+
+\secao{6.6 Exemplo prático: atualizando o cardápio}
+
+A equipe do Churros da Vila alterou o \texttt{cardapio.html} e precisa publicar a atualização.
+
+\textbf{Passo 1} -- Conectar via SFTP
+\textbf{Passo 2} -- Localizar \texttt{public\_html/cardapio.html} no servidor
+\textbf{Passo 3} -- Arrastar o novo \texttt{cardapio.html} do computador local para o servidor
+\textbf{Passo 4} -- Confirmar a substituição
+
+\textbf{Pronto!} O site já está atualizado.
+
+\secao{6.7 Vantagens e desvantagens}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Vantagens} & \textbf{Desvantagens} \\
+\midrule
+Mais prático que upload manual pelo painel & Exige ferramenta externa \\
+Permite arrastar arquivos individuais & Risco de enviar arquivo errado \\
+SFTP é seguro (criptografado) & FTP tradicional é inseguro \\
+Rápido para atualizações pequenas & Sem automação \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{6.8 Resumo do capítulo}
+\begin{itemize}
+    \item FTP/SFTP transfere arquivos entre computador local e servidor
+    \item SFTP é a versão segura e deve ser preferida
+    \item FileZilla e WinSCP são ferramentas gratuitas e populares
+    \item Conecta-se com host, usuário, senha e porta
+    \item Permite atualizar arquivos individuais sem reenviar tudo
+\end{itemize}
+
+\secao{6.9 Exercícios propostos}
+\begin{enumerate}
+    \item \textbf{Pesquise} como configurar uma conexão SFTP no FileZilla. Anote os campos necessários.
+    \item \textbf{Compare} FTP e SFTP. Quais as diferenças de segurança?
+    \item \textbf{Pratique:} crie um arquivo HTML simples, conecte em um servidor de teste (ou local) via SFTP e faça o upload.
+    \item \textbf{Responda:} em quais situações o FTP/SFTP é melhor que o upload manual pelo painel?
+\end{enumerate}
+
+\begin{flushright}
+\textcolor{mutedgray}{$\blacksquare$ Capítulo concluído. No próximo capítulo, veremos como publicar com GitHub Pages.}
+\end{flushright}
+
+%% ============================================================
+%% CAPÍTULO 7
+%% ============================================================
+\newpage
+\capitulo{Capítulo 7}{Publicação com GitHub Pages}
+
+\secao{Objetivo do capítulo}
+Aprender a publicar sites estáticos diretamente pelo GitHub, sem custo e sem necessidade de hospedagem externa.
+
+\secao{7.1 O que é GitHub Pages?}
+
+GitHub Pages é um serviço gratuito do GitHub que publica sites estáticos diretamente de um repositório. O site fica disponível em um endereço como \texttt{https://usuario.github.io/repositorio/}.
+
+\textbf{É gratuito} e não precisa de hospedagem, domínio próprio ou painel de controle.
+
+\secao{7.2 Quando usar GitHub Pages}
+
+Indicado para:
+\begin{itemize}
+    \item Sites HTML, CSS e JS puros (estáticos)
+    \item Documentação de projetos
+    \item Portfólio pessoal
+    \item Site institucional simples
+    \item Projetos acadêmicos
+\end{itemize}
+
+\textbf{Limitação importante:}
+
+\importante{GitHub Pages não executa servidor. O conteúdo é estático -- não roda Node.js, Express, PHP, Python ou qualquer back-end. Para sistemas com servidor, é necessário outro modo de publicação.}
+
+\secao{7.3 Pré-requisitos}
+
+\begin{enumerate}
+    \item Uma conta no GitHub (crie em \texttt{https://github.com})
+    \item Git instalado no computador
+    \item Um repositório com os arquivos do projeto
+    \item O projeto pronto e testado localmente
+\end{enumerate}
+
+\secao{7.4 Passo a passo}
+
+\textbf{Passo 1 -- Criar um repositório no GitHub}
+
+Acesse \texttt{https://github.com/new} e crie um repositório com o nome do projeto.
+
+\textbf{Passo 2 -- Enviar o projeto para o repositório}
+
+No terminal, dentro da pasta do projeto:
+
+\begin{lstlisting}
+git init
+git add .
+git commit -m "Primeira versao do site"
+git branch -M main
+git remote add origin https://github.com/usuario/churros-da-vila.git
+git push -u origin main
+\end{lstlisting}
+
+\textbf{Passo 3 -- Ativar o GitHub Pages}
+
+\begin{enumerate}
+    \item No repositório, vá em \textbf{Settings} (Configurações)
+    \item Role até a seção \textbf{Pages}
+    \item Em \textbf{Branch}, selecione \texttt{main}
+    \item Em \textbf{Folder}, selecione \texttt{/} (raiz) ou \texttt{/docs}
+    \item Clique em \textbf{Save}
+\end{enumerate}
+
+\textbf{Passo 4 -- Aguardar a publicação}
+
+Após alguns segundos/minutos, o site estará disponível em:
+
+\begin{lstlisting}
+https://usuario.github.io/churros-da-vila/
+\end{lstlisting}
+
+\secao{7.5 Publicando de uma pasta específica}
+
+Se seu projeto tiver os arquivos publicáveis em uma subpasta (ex: \texttt{public/} ou \texttt{docs/}), você pode configurar o GitHub Pages para usar essa pasta:
+
+\begin{lstlisting}
+Settings -> Pages -> Branch: main -> Folder: /docs
+\end{lstlisting}
+
+Ou crie uma branch \texttt{gh-pages} separada para os arquivos publicados.
+
+\secao{7.6 Usando domínio personalizado}
+
+Você pode configurar um domínio próprio no GitHub Pages:
+
+\begin{enumerate}
+    \item No repositório, vá em \textbf{Settings $\rightarrow$ Pages}
+    \item Em \textbf{Custom domain}, digite seu domínio (ex: \texttt{www.churrosdavila.com.br})
+    \item No seu provedor de domínio, crie um registro CNAME apontando para \texttt{usuario.github.io}
+\end{enumerate}
+
+\secao{7.7 Exemplo prático: Churros da Vila no GitHub Pages}
+
+A equipe quer publicar o site do Churros da Vila usando GitHub Pages.
+
+\textbf{Estrutura do repositório:}
+
+\begin{lstlisting}
+churros-da-vila/
++-- index.html
++-- cardapio.html
++-- sobre.html
++-- contato.html
++-- privacidade.html
++-- termos.html
++-- 404.html
++-- robots.txt
++-- sitemap.xml
++-- favicon.ico
++-- css/
++-- js/
++-- img/
+\end{lstlisting}
+
+Após ativar o GitHub Pages, o site estará em:
+
+\begin{lstlisting}
+https://equipe-churros.github.io/churros-da-vila/
+\end{lstlisting}
+
+\secao{7.8 Vantagens e desvantagens}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Vantagens} & \textbf{Desvantagens} \\
+\midrule
+Gratuito & Apenas sites estáticos \\
+Fácil de configurar & Sem suporte a back-end \\
+Integrado com Git & URL com subdomínio do GitHub \\
+Aceita domínio personalizado & Limite de 1 GB de armazenamento \\
+Ótimo para aprendizado & Sem banco de dados \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{7.9 Resumo do capítulo}
+\begin{itemize}
+    \item GitHub Pages publica sites estáticos gratuitamente
+    \item O site é servido diretamente do repositório
+    \item Basta ativar nas configurações do repositório
+    \item Não executa servidor -- apenas HTML, CSS e JS
+    \item Aceita domínio personalizado
+\end{itemize}
+
+\secao{7.10 Exercícios propostos}
+\begin{enumerate}
+    \item \textbf{Crie} um repositório no GitHub com um site HTML simples e ative o GitHub Pages. Compartilhe o link.
+    \item \textbf{Explique} por que o GitHub Pages não é adequado para um sistema com back-end.
+    \item \textbf{Pesquise} como configurar um domínio personalizado no GitHub Pages.
+    \item \textbf{Desafio:} publique o projeto Churros da Vila (ou um projeto seu) no GitHub Pages e verifique se todas as páginas funcionam.
+\end{enumerate}
+
+\begin{flushright}
+\textcolor{mutedgray}{$\blacksquare$ Capítulo concluído. No próximo capítulo, veremos plataformas com deploy automático.}
+\end{flushright}
+
+%% ============================================================
+%% CAPÍTULO 8
+%% ============================================================
+\newpage
+\capitulo{Capítulo 8}{Publicação em plataformas com deploy automático}
+
+\secao{Objetivo do capítulo}
+Conhecer plataformas modernas que se conectam ao GitHub e publicam automaticamente a cada novo push, sem necessidade de configurar servidor ou fazer upload manual.
+
+\secao{8.1 O que são plataformas com deploy automático?}
+
+São serviços que se conectam ao seu repositório GitHub e, \textbf{automaticamente}, detectam mudanças, executam o build (se necessário) e publicam o site ou aplicação.
+
+\textbf{Fluxo básico:}
+
+\begin{lstlisting}
+git push
+    |
+plataforma detecta mudanca
+    |
+executa build (se houver)
+    |
+publica automaticamente
+    |
+site atualizado
+\end{lstlisting}
+
+\secao{8.2 Principais plataformas}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Plataforma} & \textbf{Tipos de projeto} & \textbf{Gratuito?} \\
+\midrule
+Cloudflare Pages & Estático, front-end (React, Vue, etc.) & Sim \\
+Netlify & Estático, front-end, funções serverless & Sim \\
+Vercel & Front-end, Next.js, funções serverless & Sim \\
+Render & Estático, back-end, APIs & Sim (com limites) \\
+Railway & Back-end, APIs, bancos de dados & Sim (com limites) \\
+Fly.io & Back-end, containers & Sim (com limites) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{8.3 O que elas têm em comum}
+
+Todas essas plataformas compartilham algumas características:
+\begin{itemize}
+    \item \textbf{Conexão com GitHub} -- vinculam-se ao repositório
+    \item \textbf{Deploy automático} -- publicam a cada \texttt{git push}
+    \item \textbf{Build integrado} -- executam \texttt{npm run build} se necessário
+    \item \textbf{URL temporária} -- geram um link para testar antes de publicar
+    \item \textbf{Domínio personalizado} -- permitem usar seu próprio domínio
+    \item \textbf{HTTPS automático} -- fornecem certificado SSL grátis
+\end{itemize}
+
+\secao{8.4 Passo a passo (Cloudflare Pages)}
+
+\textbf{Passo 1 -- Fazer login no Cloudflare}
+
+Acesse \texttt{https://dash.cloudflare.com} e crie uma conta gratuita.
+
+\textbf{Passo 2 -- Conectar ao GitHub}
+
+Vá em \textbf{Workers \& Pages $\rightarrow$ Pages $\rightarrow$ Connect to Git}. Autorize o acesso ao seu repositório.
+
+\textbf{Passo 3 -- Selecionar o repositório}
+
+Escolha o repositório do seu projeto (ex: \texttt{churros-da-vila}).
+
+\textbf{Passo 4 -- Configurar o build (se necessário)}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Campo} & \textbf{Exemplo} \\
+\midrule
+Framework & None (estático) ou Vite/React \\
+Build command & \texttt{npm run build} \\
+Build output & \texttt{dist/} ou \texttt{public/} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Para site estático sem build, deixe em branco.
+
+\textbf{Passo 5 -- Publicar}
+
+Clique em \textbf{Save and Deploy}. Em poucos minutos, o site estará no ar.
+
+\secao{8.5 Exemplo prático: Churros da Vila na Netlify}
+
+A equipe quer publicar o Churros da Vila na Netlify.
+
+\textbf{No Netlify:}
+\begin{enumerate}
+    \item Criar conta em \texttt{https://netlify.com}
+    \item Clicar em \textbf{Add new site $\rightarrow$ Import an existing project}
+    \item Conectar com GitHub e selecionar \texttt{churros-da-vila}
+    \item Manter configurações padrão (site estático, sem build)
+    \item Clicar em \textbf{Deploy}
+\end{enumerate}
+
+\textbf{Resultado:} O site fica disponível em \texttt{https://churros-da-vila.netlify.app}
+
+\textbf{Atualização futura:} Quando a equipe fizer \texttt{git push} com alterações, a Netlify detecta e publica automaticamente.
+
+\secao{8.6 Quando cada plataforma é mais adequada}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Cenário} & \textbf{Plataforma recomendada} \\
+\midrule
+Site estático simples & Qualquer uma (Cloudflare, Netlify, Vercel) \\
+Site com React/Vue & Vercel ou Netlify \\
+Site com Next.js & Vercel (é feita pela equipe do Next.js) \\
+Sistema com back-end Node.js & Render ou Railway \\
+API ou microserviço & Render, Railway ou Fly.io \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{8.7 Vantagens e desvantagens}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Vantagens} & \textbf{Desvantagens} \\
+\midrule
+Deploy automático no git push & Dependência de serviço externo \\
+Não precisa gerenciar servidor & Limites no plano gratuito \\
+HTTPS automático & Pode ser mais lento que VPS \\
+Ideal para aprendizado e MVPs & Menos controle sobre o ambiente \\
+Várias opções gratuitas & Dados fora do seu servidor \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{8.8 Resumo do capítulo}
+\begin{itemize}
+    \item Plataformas como Cloudflare Pages, Netlify, Vercel, Render e Railway fazem deploy automático
+    \item Basta conectar o repositório GitHub e o deploy acontece a cada push
+    \item A maioria oferece plano gratuito com HTTPS automático
+    \item São ideais para MVPs, projetos acadêmicos e sites pequenos/médios
+    \item Cada plataforma tem pontos fortes para tipos diferentes de projeto
+\end{itemize}
+
+\secao{8.9 Exercícios propostos}
+\begin{enumerate}
+    \item \textbf{Crie} contas gratuitas em duas plataformas diferentes (ex: Cloudflare Pages e Netlify).
+    \item \textbf{Publique} um site estático em uma dessas plataformas. Anote o passo a passo.
+    \item \textbf{Compare} duas plataformas (ex: Netlify vs. Vercel). Quais diferenças você encontrou?
+    \item \textbf{Responda:} em que situação uma plataforma com deploy automático é melhor que GitHub Pages?
+\end{enumerate}
+
+\begin{flushright}
+\textcolor{mutedgray}{$\blacksquare$ Capítulo concluído. No próximo capítulo, veremos como criar automação própria com GitHub Actions.}
+\end{flushright}
+
+%% ============================================================
+%% CAPÍTULO 9
+%% ============================================================
+\newpage
+\capitulo{Capítulo 9}{Publicação com GitHub Actions e GitHub Pages}
+
+\secao{Objetivo do capítulo}
+Aprender a usar GitHub Actions para automatizar o deploy de um site no GitHub Pages, criando um fluxo de CI/CD básico.
+
+\secao{9.1 O que é GitHub Actions?}
+
+GitHub Actions é um sistema de automação integrado ao GitHub. Ele permite executar tarefas automaticamente quando eventos ocorrem no repositório -- como um \texttt{git push}.
+
+\textbf{Conceitos principais:}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Termo} & \textbf{Significado} \\
+\midrule
+\textbf{Workflow} & Arquivo YAML que define o fluxo de automação \\
+\textbf{Job} & Conjunto de passos executados em um mesmo ambiente \\
+\textbf{Step} & Cada comando ou ação dentro de um job \\
+\textbf{Runner} & Máquina que executa o workflow (GitHub fornece) \\
+\textbf{Deploy} & Ação de publicar o site \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{9.2 Como funciona}
+
+\begin{lstlisting}
+git push para main
+    |
+GitHub detecta o push
+    |
+GitHub Actions executa o workflow
+    |
+Faz o build (se necessario)
+    |
+Publica no GitHub Pages
+\end{lstlisting}
+
+\secao{9.3 Estrutura do workflow}
+
+Os workflows ficam na pasta \texttt{.github/workflows/} do repositório.
+
+\textbf{Caminho:}
+
+\begin{lstlisting}
+churros-da-vila/
++-- .github/
+|   +-- workflows/
+|       +-- deploy.yml
++-- public/
+|   +-- index.html
+|   +-- ...
++-- ...
+\end{lstlisting}
+
+\secao{9.4 Criando o workflow}
+
+\textbf{Passo 1 -- Criar a pasta de workflows}
+
+No repositório, crie a pasta \texttt{.github/workflows/}.
+
+\textbf{Passo 2 -- Criar o arquivo \texttt{deploy.yml}}
+
+\begin{lstlisting}
+name: Deploy para GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload dos arquivos
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "./public"
+
+      - name: Deploy no GitHub Pages
+        uses: actions/deploy-pages@v4
+\end{lstlisting}
+
+\textbf{Passo 3 -- Configurar permissões}
+
+No repositório, vá em \textbf{Settings $\rightarrow$ Actions $\rightarrow$ General} e marque:
+\begin{itemize}
+    \item \textbf{Workflow permissions:} Read and write permissions
+    \item \textbf{Allow GitHub Actions to create and approve pull requests}
+\end{itemize}
+
+\textbf{Passo 4 -- Fazer push}
+
+\begin{lstlisting}
+git add .
+git commit -m "Adiciona workflow de deploy"
+git push
+\end{lstlisting}
+
+\secao{9.5 Explicando o workflow}
+
+\begin{lstlisting}
+name: Deploy para GitHub Pages
+\end{lstlisting}
+Nome do workflow -- aparece na aba \textbf{Actions} do GitHub.
+
+\begin{lstlisting}
+on:
+  push:
+    branches:
+      - main
+\end{lstlisting}
+Evento que dispara o workflow: quando houver push na branch \texttt{main}.
+
+\begin{lstlisting}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+\end{lstlisting}
+Define um job chamado \texttt{deploy} que roda em um ambiente Ubuntu.
+
+\begin{lstlisting}
+steps:
+  - name: Checkout do codigo
+    uses: actions/checkout@v4
+\end{lstlisting}
+Primeiro passo: baixa o código do repositório para o runner.
+
+\begin{lstlisting}
+  - name: Configurar GitHub Pages
+    uses: actions/configure-pages@v4
+\end{lstlisting}
+Segundo passo: prepara as configurações do GitHub Pages.
+
+\begin{lstlisting}
+  - name: Upload dos arquivos
+    uses: actions/upload-pages-artifact@v3
+    with:
+      path: "./public"
+\end{lstlisting}
+Terceiro passo: empacota a pasta \texttt{public/} para publicação.
+
+\begin{lstlisting}
+  - name: Deploy no GitHub Pages
+    uses: actions/deploy-pages@v4
+\end{lstlisting}
+Quarto passo: publica os arquivos no GitHub Pages.
+
+\secao{9.6 Acompanhando a execução}
+
+\begin{enumerate}
+    \item Após o push, vá na aba \textbf{Actions} do repositório
+    \item Você verá o workflow sendo executado
+    \item Clique no workflow para ver os logs de cada passo
+    \item Se tudo der certo, o site será atualizado automaticamente
+\end{enumerate}
+
+\secao{9.7 Exemplo prático: Churros da Vila com Actions}
+
+A equipe quer que toda vez que fizer push na \texttt{main}, o site seja atualizado automaticamente no GitHub Pages.
+
+\textbf{Estrutura final do repositório:}
+
+\begin{lstlisting}
+churros-da-vila/
++-- .github/
+|   +-- workflows/
+|       +-- deploy.yml
++-- public/
+|   +-- index.html
+|   +-- cardapio.html
+|   +-- css/
+|   +-- js/
+|   +-- img/
++-- README.md
+\end{lstlisting}
+
+\textbf{Fluxo:}
+\begin{enumerate}
+    \item Alguém da equipe altera o \texttt{cardapio.html}
+    \item Faz commit e push para \texttt{main}
+    \item GitHub Actions detecta o push
+    \item Executa o workflow
+    \item Site atualizado em minutos
+\end{enumerate}
+
+\secao{9.8 Vantagens e desvantagens}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Vantagens} & \textbf{Desvantagens} \\
+\midrule
+Automatiza o deploy & Requer conhecimento de YAML \\
+Gratuito (até 2000 min/mês) & Só funciona com GitHub Pages \\
+Integrado com o repositório & Complexidade maior que plataformas prontas \\
+Possibilidade de adicionar testes & Erros no YAML quebram o deploy \\
+Ideal para aprender CI/CD & Apenas sites estáticos \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{9.9 Resumo do capítulo}
+\begin{itemize}
+    \item GitHub Actions automatiza tarefas no repositório
+    \item Workflows são arquivos YAML na pasta \texttt{.github/workflows/}
+    \item Podem ser usados para publicar no GitHub Pages automaticamente
+    \item O deploy acontece a cada push na branch \texttt{main}
+    \item É o primeiro contato com o conceito de CI/CD
+\end{itemize}
+
+\secao{9.10 Exercícios propostos}
+\begin{enumerate}
+    \item \textbf{Crie} a pasta \texttt{.github/workflows/} em um repositório e adicione um workflow de deploy para GitHub Pages.
+    \item \textbf{Explique} cada seção do arquivo YAML apresentado neste capítulo.
+    \item \textbf{Responda:} qual a diferença entre este capítulo e o capítulo 7 (GitHub Pages sem Actions)?
+    \item \textbf{Desafio:} modifique o workflow para executar apenas quando houver push na branch \texttt{main} \textbf{e} o arquivo \texttt{public/cardapio.html} for alterado.
+\end{enumerate}
+
+\begin{flushright}
+\textcolor{mutedgray}{$\blacksquare$ Capítulo concluído. No próximo capítulo, veremos como fazer deploy automático via FTP/SFTP com GitHub Actions.}
+\end{flushright}
+
+%% ============================================================
+%% CAPÍTULO 10
+%% ============================================================
+\newpage
+\capitulo{Capítulo 10}{Deploy automático por GitHub Actions via FTP/SFTP}
+
+\secao{Objetivo do capítulo}
+Aprender a usar GitHub Actions para enviar arquivos automaticamente para uma hospedagem tradicional via FTP ou SFTP, combinando automação com hospedagem convencional.
+
+\secao{10.1 O conceito}
+
+Nem toda hospedagem tradicional oferece integração com GitHub. Mas podemos usar o GitHub Actions para enviar os arquivos automaticamente via FTP ou SFTP sempre que houver um push no repositório.
+
+\textbf{Fluxo:}
+
+\begin{lstlisting}
+git push
+    |
+GitHub Actions
+    |
+envio por FTP/SFTP
+    |
+site atualizado na hospedagem
+\end{lstlisting}
+
+\secao{10.2 Conceitos importantes}
+
+\subsecao{Secrets}
+
+\textbf{Secrets} (segredos) são variáveis criptografadas que o GitHub Actions utiliza sem expor os valores nos logs.
+
+Servem para armazenar:
+\begin{itemize}
+    \item Senhas de FTP/SFTP
+    \item Chaves de API
+    \item Tokens de acesso
+    \item Qualquer informação sensível
+\end{itemize}
+
+\importante{Nunca coloque senhas diretamente no arquivo YAML do workflow. Use sempre \textbf{secrets} do GitHub.}
+
+\subsecao{Credenciais}
+
+Para o GitHub Actions enviar arquivos via FTP/SFTP, ele precisa de:
+\begin{itemize}
+    \item Host do servidor
+    \item Usuário
+    \item Senha (armazenada em secret)
+    \item Porta (21 para FTP, 22 para SFTP)
+\end{itemize}
+
+\secao{10.3 Criando o workflow}
+
+\textbf{Passo 1 -- Criar as secrets no GitHub}
+
+\begin{enumerate}
+    \item No repositório, vá em \textbf{Settings $\rightarrow$ Secrets and variables $\rightarrow$ Actions}
+    \item Clique em \textbf{New repository secret}
+    \item Crie as seguintes secrets:
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Secret} & \textbf{Descrição} \\
+\midrule
+\texttt{FTP\_HOST} & Endereço do servidor (ex: \texttt{ftp.churrosdavila.com.br}) \\
+\texttt{FTP\_USERNAME} & Nome de usuário da hospedagem \\
+\texttt{FTP\_PASSWORD} & Senha da hospedagem \\
+\texttt{FTP\_PORT} & Porta (21 para FTP, 22 para SFTP) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Passo 2 -- Criar o workflow}
+
+Arquivo \texttt{.github/workflows/deploy-ftp.yml}:
+
+\begin{lstlisting}
+name: Deploy via FTP
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do codigo
+        uses: actions/checkout@v4
+
+      - name: Enviar arquivos via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: ${{ secrets.FTP_PORT }}
+          local-dir: ./public/
+          server-dir: /public_html/
+\end{lstlisting}
+
+\dica{} A ação \texttt{SamKirkland/FTP-Deploy-Action} é uma das mais utilizadas. Existem outras disponíveis no Marketplace do GitHub.
+
+\secao{10.4 Explicando o workflow}
+
+\begin{lstlisting}
+with:
+  server: ${{ secrets.FTP_HOST }}
+\end{lstlisting}
+O \texttt{\$\{\{ secrets.NOME \}\}} lê o valor da secret criada no repositório.
+
+\begin{lstlisting}
+local-dir: ./public/
+\end{lstlisting}
+Pasta local (no repositório) que será enviada.
+
+\begin{lstlisting}
+server-dir: /public_html/
+\end{lstlisting}
+Pasta de destino no servidor de hospedagem.
+
+\secao{10.5 Exemplo prático: Churros da Vila via SFTP}
+
+A equipe tem uma hospedagem tradicional e quer automatizar o deploy.
+
+\textbf{Secrets criadas no repositório:}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Secret} & \textbf{Valor} \\
+\midrule
+\texttt{FTP\_HOST} & \texttt{ftp.churrosdavila.com.br} \\
+\texttt{FTP\_USERNAME} & \texttt{churros} \\
+\texttt{FTP\_PASSWORD} & \texttt{********} \\
+\texttt{FTP\_PORT} & \texttt{22} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Workflow criado em \texttt{.github/workflows/deploy-sftp.yml}:}
+
+\begin{lstlisting}
+name: Deploy via SFTP
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: SFTP Deploy
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: ${{ secrets.FTP_PORT }}
+          local-dir: ./public/
+          server-dir: /public_html/
+          protocol: ftps
+\end{lstlisting}
+
+\textbf{Resultado:} Agora, a cada \texttt{git push}, o GitHub Actions envia automaticamente os arquivos para a hospedagem.
+
+\secao{10.6 Riscos e cuidados}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Risco} & \textbf{Como evitar} \\
+\midrule
+Senha exposta no repositório & Use sempre \textbf{secrets} \\
+Senha exposta nos logs & GitHub Actions oculta secrets nos logs \\
+Envio para pasta errada & Verifique o \texttt{server-dir} \\
+Arquivo incompleto & Configure timeout adequado \\
+Ação maliciosa no Marketplace & Prefira ações conhecidas e com muitos usos \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{10.7 Vantagens e desvantagens}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Vantagens} & \textbf{Desvantagens} \\
+\midrule
+Automatiza envio para hospedagem tradicional & Depende de ação de terceiros \\
+Funciona com qualquer hospedagem que aceite FTP/SFTP & Configuração mais complexa \\
+Senhas protegidas por secrets & Risco se a action tiver vulnerabilidade \\
+Ideal para hospedagens sem integração com GitHub & Logs de erro podem ser genéricos \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{10.8 Resumo do capítulo}
+\begin{itemize}
+    \item GitHub Actions pode enviar arquivos para qualquer hospedagem via FTP/SFTP
+    \item Senhas e credenciais devem ser armazenadas em \textbf{secrets}
+    \item A ação \texttt{SamKirkland/FTP-Deploy-Action} é uma das mais populares
+    \item O deploy acontece automaticamente a cada push
+    \item É uma solução intermediária entre deploy manual e CI/CD completo
+\end{itemize}
+
+\secao{10.9 Exercícios propostos}
+\begin{enumerate}
+    \item \textbf{Crie} as secrets em um repositório teste (use valores fictícios) e explique para que serve cada uma.
+    \item \textbf{Pesquise} outra action do GitHub Marketplace para deploy via FTP e compare com a apresentada.
+    \item \textbf{Responda:} por que é mais seguro usar secrets do que colocar a senha diretamente no YAML?
+    \item \textbf{Desafio:} se a hospedagem não aceitar SFTP, apenas FTP, o que precisa ser alterado no workflow?
+\end{enumerate}
+
+\begin{flushright}
+\textcolor{mutedgray}{$\blacksquare$ Capítulo concluído. No próximo capítulo, subimos um nível: publicação em VPS sem Docker.}
+\end{flushright}
+
+%% ============================================================
+%% CAPÍTULO 11
+%% ============================================================
+\newpage
+\capitulo{Capítulo 11}{Publicação em VPS sem Docker}
+
+\secao{Objetivo do capítulo}
+Aprender a publicar uma aplicação web em uma VPS (Virtual Private Server) instalando e configurando os serviços manualmente, sem usar containers.
+
+\secao{11.1 O que é uma VPS?}
+
+\textbf{VPS} (Virtual Private Server) é um servidor virtualizado dentro de um servidor físico maior. Você tem acesso root (administrador total) e pode instalar qualquer programa.
+
+\textbf{Diferença para hospedagem compartilhada:}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Hospedagem compartilhada} & \textbf{VPS} \\
+\midrule
+Você compartilha o servidor com outros sites & O servidor é só seu (virtualmente) \\
+Configurações limitadas & Acesso root total \\
+Não instala programas & Instala o que quiser \\
+Mais barata & Mais cara \\
+Gerenciamento mínimo & Você gerencia tudo \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{11.2 Conceitos importantes para este capítulo}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Termo} & \textbf{Significado} \\
+\midrule
+\textbf{SSH} & Protocolo seguro para acessar o terminal do servidor \\
+\textbf{Linux} & Sistema operacional mais comum em VPS (Ubuntu, Debian) \\
+\textbf{Node.js} & Ambiente de execução JavaScript no servidor \\
+\textbf{Express} & Framework web para Node.js \\
+\textbf{PM2} & Gerenciador de processos para Node.js \\
+\textbf{Nginx} & Servidor web e proxy reverso \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{11.3 Opções populares de mercado em 2026}
+
+\textbf{Serviços de VPS mais conhecidos em 2026:}
+\begin{itemize}
+    \item Oracle Cloud Infrastructure -- possui modalidade Always Free
+    \item AWS EC2 -- pode ter free tier com limites
+    \item Google Cloud Compute Engine -- pode ter créditos
+    \item Azure Virtual Machines -- pode ter free tier
+    \item DigitalOcean -- popular, geralmente pago
+    \item Linode (Akamai)
+    \item Hetzner
+    \item Vultr
+\end{itemize}
+
+\dica{} A Oracle Cloud será usada como referência nesta apostila por sua modalidade Always Free, que permite criar uma VPS sem custo, dentro de limites. Isso é útil para aulas, pois evita exigir contratação de VPS paga.
+
+\secao{11.4 Passo a passo detalhado: criando uma VPS gratuita na Oracle Cloud}
+
+\importante{Antes de começar: A criação de conta pode exigir cartão de crédito para verificação. O professor não deve obrigar alunos a usar cartão pessoal. Se não for possível, use uma conta demonstrativa do professor ou um laboratório controlado. Consulte o site oficial da Oracle Cloud para verificar as condições atuais.}
+
+\textbf{Passo 1 -- Criar uma conta na Oracle Cloud}
+
+\begin{enumerate}
+    \item Acesse \texttt{https://signup.cloud.oracle.com}
+    \item Preencha os dados solicitados: país/região, nome e e-mail, senha
+    \item A Oracle pode solicitar verificação por cartão de crédito
+    \item Após a verificação, a conta é criada
+\end{enumerate}
+
+\textbf{Passo 2 -- Acessar o console da Oracle}
+
+Acesse \texttt{https://cloud.oracle.com} e faça login.
+
+\textbf{Passo 3 -- Criar uma chave SSH (no seu computador)}
+
+No Windows (PowerShell):
+
+\begin{lstlisting}
+ssh-keygen -t ed25519 -C "oracle-vps-churros" -f "$env:USERPROFILE\.ssh\oracle-churros"
+\end{lstlisting}
+
+No Linux/Mac:
+
+\begin{lstlisting}
+ssh-keygen -t ed25519 -C "oracle-vps-churros" -f ~/.ssh/oracle-churros
+\end{lstlisting}
+
+Isso gera \textbf{dois arquivos}: \texttt{oracle-churros} (chave privada) e \texttt{oracle-churros.pub} (chave pública).
+
+\textbf{Passo 4 -- Criar uma VCN (Virtual Cloud Network)}
+
+\begin{enumerate}
+    \item No menu, vá em \textbf{Networking $\rightarrow$ Virtual Cloud Networks}
+    \item Clique em \textbf{Create VCN}
+    \item Name: \texttt{vcn-churros-da-vila}
+    \item IPv4 CIDR Blocks: \texttt{10.0.0.0/16}
+    \item Clique em \textbf{Create VCN}
+\end{enumerate}
+
+\textbf{Passo 5 -- Configurar as regras de segurança (Security Lists)}
+
+Adicione as regras de entrada:
+
+\begin{center}
+\begin{tabular}{clll}
+\toprule
+\textbf{Regra} & \textbf{Source CIDR} & \textbf{Porta} & \textbf{Descrição} \\
+\midrule
+1 & \texttt{0.0.0.0/0} & 22 & SSH \\
+2 & \texttt{0.0.0.0/0} & 80 & HTTP \\
+3 & \texttt{0.0.0.0/0} & 443 & HTTPS \\
+4 & \texttt{0.0.0.0/0} & 3000 & Express (apenas teste) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Passo 6 -- Criar uma instância Compute}
+
+\begin{enumerate}
+    \item No menu, vá em \textbf{Compute $\rightarrow$ Instances}
+    \item Clique em \textbf{Create Instance}
+    \item Name: \texttt{vps-churros-da-vila}
+    \item Image: \texttt{Canonical Ubuntu 22.04}
+    \item Shape: \texttt{VM.Standard.E2.1.Micro} (Always Free)
+    \item Selecione a VCN criada e a subnet pública
+    \item Adicione a chave pública SSH
+    \item Clique em \textbf{Create Instance}
+\end{enumerate}
+
+\textbf{Passo 7 -- Aguardar a criação e obter o IP público}
+
+\textbf{Passo 8 -- Acessar a VPS via SSH}
+
+No Windows (PowerShell):
+
+\begin{lstlisting}
+ssh -i "$env:USERPROFILE\.ssh\oracle-churros" ubuntu@IP_DA_VPS
+\end{lstlisting}
+
+\textbf{Passo 9 -- Atualizar o sistema}
+
+\begin{lstlisting}
+sudo apt update
+sudo apt upgrade -y
+\end{lstlisting}
+
+\textbf{Passo 10 -- Instalar os programas necessários}
+
+\begin{lstlisting}
+sudo apt install git -y
+sudo apt install nginx -y
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+sudo apt install -y nodejs
+node --version
+npm --version
+\end{lstlisting}
+
+\textbf{Passo 11 -- Clonar o projeto Churros da Vila}
+
+\begin{lstlisting}
+cd /var/www
+sudo git clone URL_DO_REPOSITORIO churros-da-vila
+sudo chown -R ubuntu:ubuntu churros-da-vila
+cd churros-da-vila
+npm install
+\end{lstlisting}
+
+\textbf{Passo 12 -- Configurar variáveis de ambiente}
+
+\begin{lstlisting}
+nano .env
+\end{lstlisting}
+
+\textbf{Passo 13 -- Testar a aplicação}
+
+\begin{lstlisting}
+node server.js
+\end{lstlisting}
+
+\textbf{Passo 14 -- Configurar o PM2}
+
+\begin{lstlisting}
+sudo npm install -g pm2
+pm2 start server.js --name churros-da-vila
+pm2 save
+pm2 startup
+\end{lstlisting}
+
+\textbf{Passo 15 -- Configurar o Nginx como proxy reverso}
+
+Crie o arquivo \texttt{/etc/nginx/sites-available/churros-da-vila}:
+
+\begin{lstlisting}
+server {
+    listen 80;
+    server_name _;
+
+    location / {
+        proxy_pass http://localhost:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+}
+\end{lstlisting}
+
+Ative o site e reinicie o Nginx:
+
+\begin{lstlisting}
+sudo ln -s /etc/nginx/sites-available/churros-da-vila /etc/nginx/sites-enabled/
+sudo rm /etc/nginx/sites-enabled/default
+sudo nginx -t
+sudo systemctl restart nginx
+\end{lstlisting}
+
+\textbf{Passo 16 -- Configurar HTTPS (opcional)}
+
+\begin{lstlisting}
+sudo apt install -y certbot python3-certbot-nginx
+sudo certbot --nginx -d churrosdavila.com.br
+\end{lstlisting}
+
+\textbf{Passo 17 -- Instalar Docker (opcional)}
+
+\begin{lstlisting}
+curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh
+sudo usermod -aG docker $USER
+\end{lstlisting}
+
+\textbf{Passo 18 -- Monitorar e gerenciar a VPS}
+
+Comandos essenciais:
+
+\begin{lstlisting}
+pm2 list
+pm2 logs churros-da-vila
+df -h
+free -h
+docker ps
+sudo tail -f /var/log/nginx/access.log
+sudo tail -f /var/log/nginx/error.log
+\end{lstlisting}
+
+\textbf{Passo 19 -- Evitar cobranças indesejadas}
+
+\begin{itemize}
+    \item Não crie recursos fora do Always Free
+    \item Monitore o painel de custos
+    \item Exclua instâncias que não usa
+    \item Acompanhe o e-mail cadastrado
+\end{itemize}
+
+\textbf{Passo 20 -- Registrar evidências (para entrega acadêmica)}
+
+Se este trabalho for para o curso, registre prints de:
+\begin{enumerate}
+    \item Instância criada
+    \item IP público
+    \item Regra de segurança
+    \item Acesso SSH
+    \item Servidor atualizado
+    \item PM2 rodando
+    \item Nginx funcionando
+    \item Site no ar
+    \item Container Docker (se aplicável)
+\end{enumerate}
+
+\secao{11.5 Passo a passo simplificado}
+
+\textbf{Passo 1 -- Contratar uma VPS}
+Escolha um provedor e crie um servidor com Ubuntu.
+
+\textbf{Passo 2 -- Acessar a VPS via SSH}
+
+\begin{lstlisting}
+ssh usuario@ip-da-vps
+\end{lstlisting}
+
+\textbf{Passo 3 -- Atualizar o sistema}
+
+\begin{lstlisting}
+sudo apt update
+sudo apt upgrade -y
+\end{lstlisting}
+
+\textbf{Passo 4 -- Instalar Node.js, Git e Nginx}
+
+\begin{lstlisting}
+sudo apt install git nginx -y
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+sudo apt install -y nodejs
+\end{lstlisting}
+
+\textbf{Passo 5 -- Clonar o projeto, instalar dependências e configurar PM2}
+
+\begin{lstlisting}
+cd /var/www
+git clone URL_DO_REPOSITORIO
+cd projeto
+npm install
+sudo npm install -g pm2
+pm2 start server.js
+pm2 save
+pm2 startup
+\end{lstlisting}
+
+\textbf{Passo 6 -- Configurar Nginx como proxy reverso}
+
+\secao{11.6 Vantagens e desvantagens}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Vantagens} & \textbf{Desvantagens} \\
+\midrule
+Controle total sobre o servidor & Exige conhecimento de Linux \\
+Pode instalar qualquer tecnologia & Responsabilidade total pela segurança \\
+Ideal para aprendizado & Configuração manual e demorada \\
+Escalável & Custo (alguns serviços têm free tier) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{11.7 Resumo do capítulo}
+\begin{itemize}
+    \item VPS é um servidor virtual com acesso root e controle total
+    \item A Oracle Cloud oferece VPS gratuita dentro dos limites do Always Free
+    \item O processo envolve: criar conta $\rightarrow$ configurar rede $\rightarrow$ gerar chave SSH $\rightarrow$ criar instância $\rightarrow$ acessar via SSH $\rightarrow$ instalar programas $\rightarrow$ clonar projeto $\rightarrow$ configurar PM2 e Nginx
+    \item Mantenha a VPS atualizada e monitore os custos
+\end{itemize}
+
+\secao{11.8 Exercícios propostos}
+\begin{enumerate}
+    \item \textbf{Pesquise} o preço de uma VPS em dois provedores diferentes e compare.
+    \item \textbf{Explique} a diferença entre VPS e hospedagem compartilhada.
+    \item \textbf{Responda:} por que o PM2 é necessário em uma VPS?
+    \item \textbf{Desafio:} crie uma VPS gratuita na Oracle Cloud e publique um site estático usando Nginx.
+\end{enumerate}
+
+\begin{flushright}
+\textcolor{mutedgray}{$\blacksquare$ Capítulo concluído. No próximo capítulo, vamos usar Docker para empacotar a aplicação.}
+\end{flushright}
+
+%% ============================================================
+%% CAPÍTULO 12
+%% ============================================================
+\newpage
+\capitulo{Capítulo 12}{Publicação em VPS com Docker}
+
+\secao{Objetivo do capítulo}
+Aprender a usar Docker para empacotar a aplicação e publicá-la em uma VPS de forma isolada e reproduzível.
+
+\secao{12.1 O que é Docker?}
+
+Docker é uma tecnologia usada para empacotar uma aplicação junto com aquilo que ela precisa para funcionar. Isso ajuda a reduzir problemas comuns na publicação de sistemas, como a situação em que o projeto funciona no computador do aluno, mas apresenta erro quando vai para o servidor.
+
+Para compreender melhor essa ideia, podemos usar duas analogias: o container de carga e o ar-condicionado de um carro.
+
+\subsecao{Analogia 1: o container de carga}
+
+A analogia mais comum para entender Docker é a do container de carga usado em navios, caminhões e portos.
+
+Antes dos containers, cada tipo de carga precisava ser transportado de uma forma diferente. Com os containers, o transporte ficou mais padronizado.
+
+A equivalência pode ser entendida assim:
+
+\begin{lstlisting}
+Container de carga       -> container Docker
+Carga dentro             -> aplicacao
+Embalagem padronizada    -> imagem Docker
+Navio/caminhao/porto     -> computador, servidor, VPS ou nuvem
+Regras de transporte     -> Docker Engine
+\end{lstlisting}
+
+\subsecao{Analogia 2: o ar-condicionado de um carro}
+
+O ar-condicionado tem seus próprios componentes e não se mistura com o motor. Um container Docker funciona de maneira parecida.
+
+\begin{lstlisting}
+Carro                    -> maquina hospedeira / servidor / VPS
+Motor                    -> recursos principais da maquina
+Ar-condicionado          -> container Docker
+Pecas do ar-condicionado -> dependencias da aplicacao
+Painel de controle       -> comandos Docker / Docker Compose
+\end{lstlisting}
+
+De forma simples:
+
+\begin{lstlisting}
+Sem Docker:
+a aplicacao depende muito do que esta instalado diretamente no servidor.
+
+Com Docker:
+a aplicacao leva junto um ambiente mais controlado para funcionar.
+\end{lstlisting}
+
+\secao{12.2 Container vs. Máquina Virtual}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Container} & \textbf{Máquina Virtual} \\
+\midrule
+Compartilha o kernel do hospedeiro & Tem seu próprio kernel \\
+Leve (megabytes) & Pesada (gigabytes) \\
+Inicia em segundos & Inicia em minutos \\
+Menos isolamento & Isolamento completo \\
+Eficiente em recursos & Consome mais recursos \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{12.3 Conceitos importantes}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Termo} & \textbf{Significado} \\
+\midrule
+\textbf{Imagem} & Modelo/template para criar containers \\
+\textbf{Container} & Instância em execução de uma imagem \\
+\textbf{Dockerfile} & Receita para construir uma imagem \\
+\textbf{docker compose} & Ferramenta para gerenciar múltiplos containers \\
+\textbf{Porta} & Mapeamento entre porta do host e do container \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{12.4 Criando um Dockerfile}
+
+O \texttt{Dockerfile} é o arquivo que define como a imagem será construída.
+
+\textbf{Exemplo para o Churros da Vila (Node.js):}
+
+\begin{lstlisting}
+# Usa a imagem oficial do Node.js
+FROM node:20-alpine
+
+# Define o diretorio de trabalho dentro do container
+WORKDIR /app
+
+# Copia os arquivos de dependencias
+COPY package*.json ./
+
+# Instala as dependencias
+RUN npm install --production
+
+# Copia o restante do codigo
+COPY . .
+
+# Expoe a porta que a aplicacao usa
+EXPOSE 3000
+
+# Comando para iniciar a aplicacao
+CMD ["node", "server.js"]
+\end{lstlisting}
+
+\secao{12.5 Passo a passo: Docker em VPS}
+
+\textbf{Passo 1 -- Instalar Docker na VPS}
+
+\begin{lstlisting}
+curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh
+sudo usermod -aG docker $USER
+\end{lstlisting}
+
+\textbf{Passo 2 -- Criar o Dockerfile no projeto}
+
+Adicione o \texttt{Dockerfile} na raiz do projeto.
+
+\textbf{Passo 3 -- Construir a imagem}
+
+\begin{lstlisting}
+docker build -t churros-da-vila .
+\end{lstlisting}
+
+\textbf{Passo 4 -- Executar o container}
+
+\begin{lstlisting}
+docker run -d \
+  --name churros-da-vila \
+  -p 3000:3000 \
+  --restart always \
+  churros-da-vila
+\end{lstlisting}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Parâmetro} & \textbf{Significado} \\
+\midrule
+\texttt{-d} & Modo detached (roda em segundo plano) \\
+\texttt{--name} & Nome do container \\
+\texttt{-p 3000:3000} & Mapeia porta 3000 do host para porta 3000 do container \\
+\texttt{--restart always} & Reinicia automaticamente se parar \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{12.6 Comandos úteis do Docker}
+
+\begin{lstlisting}
+docker ps                    # Listar containers em execucao
+docker ps -a                 # Listar todos os containers
+docker images                # Listar imagens
+docker logs churros-da-vila  # Ver logs do container
+docker stop churros-da-vila  # Parar container
+docker start churros-da-vila # Iniciar container
+docker restart churros-da-vila # Reiniciar container
+docker rm churros-da-vila    # Remover container
+docker rmi churros-da-vila   # Remover imagem
+\end{lstlisting}
+
+\secao{12.7 Exemplo prático: Churros da Vila em container}
+
+A equipe agora tem o Dockerfile pronto e quer publicar na VPS.
+
+\textbf{Estrutura do projeto:}
+
+\begin{lstlisting}
+churros-da-vila/
++-- Dockerfile
++-- .dockerignore
++-- server.js
++-- package.json
++-- public/
+|   +-- index.html
+|   +-- cardapio.html
+|   +-- ...
++-- node_modules/ (ignorado)
+\end{lstlisting}
+
+\textbf{.dockerignore (evita enviar arquivos desnecessários):}
+
+\begin{lstlisting}
+node_modules
+.git
+.env
+*.md
+\end{lstlisting}
+
+\textbf{Na VPS:}
+
+\begin{lstlisting}
+curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh
+
+git clone https://github.com/equipe/churros-da-vila.git
+cd churros-da-vila
+
+docker build -t churros-da-vila .
+docker run -d --name churros-da-vila -p 3000:3000 --restart always churros-da-vila
+\end{lstlisting}
+
+A aplicação estará rodando em \texttt{http://ip-da-vps:3000}.
+
+\secao{12.8 Vantagens e desvantagens}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Vantagens} & \textbf{Desvantagens} \\
+\midrule
+Ambiente isolado e reproduzível & Curva de aprendizado \\
+``Funciona na minha máquina'' acaba & Precisa aprender Dockerfile \\
+Fácil de atualizar (nova imagem) & Imagens ocupam espaço \\
+Portabilidade entre servidores & Complexidade adicional \\
+Ideal para microserviços & Debug mais difícil \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{12.9 Resumo do capítulo}
+\begin{itemize}
+    \item Docker empacota aplicação e dependências em containers
+    \item Container é mais leve que máquina virtual
+    \item Dockerfile é a receita para construir a imagem
+    \item Comandos principais: \texttt{docker build}, \texttt{docker run}, \texttt{docker ps}
+    \item \texttt{--restart always} garante que o container reinicie se cair
+\end{itemize}
+
+\secao{12.10 Exercícios propostos}
+\begin{enumerate}
+    \item \textbf{Crie} um Dockerfile para um site estático usando Nginx como servidor web. Pesquise a imagem \texttt{nginx:alpine}.
+    \item \textbf{Explique} a diferença entre imagem e container.
+    \item \textbf{Responda:} o que acontece com os dados da aplicação se o container for removido com \texttt{docker rm}?
+    \item \textbf{Desafio:} publique um projeto Node.js simples em container e acesse pelo navegador.
+\end{enumerate}
+
+\begin{flushright}
+\textcolor{mutedgray}{$\blacksquare$ Capítulo concluído. No próximo capítulo, vamos evoluir a configuração com Docker Compose, Nginx e domínio.}
+\end{flushright}
+
+%% ============================================================
+%% CAPÍTULO 13
+%% ============================================================
+\newpage
+\capitulo{Capítulo 13}{VPS com Docker Compose, Nginx e domínio}
+
+\secao{Objetivo do capítulo}
+Montar uma arquitetura mais próxima do mercado, combinando Docker Compose, Nginx como proxy reverso e um domínio próprio com HTTPS.
+
+\secao{13.1 A arquitetura completa}
+
+\begin{lstlisting}
+usuario
+    |
+dominio (churrosdavila.com.br)
+    |
+Nginx (porta 80 / 443)
+    |
+container da aplicacao (porta 3000)
+    |
+Express
+\end{lstlisting}
+
+\secao{13.2 O que é Docker Compose?}
+
+Docker Compose é uma ferramenta que permite definir e gerenciar \textbf{múltiplos containers} com um único arquivo YAML.
+
+Em vez de executar vários \texttt{docker run}, você define tudo no \texttt{docker-compose.yml} e sobe tudo com um comando.
+
+\secao{13.3 docker-compose.yml}
+
+\textbf{Exemplo para Churros da Vila com Nginx + Node.js:}
+
+\begin{lstlisting}
+services:
+  app:
+    build: .
+    container_name: churros-app
+    restart: always
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+
+  nginx:
+    image: nginx:alpine
+    container_name: churros-nginx
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - app
+\end{lstlisting}
+
+\secao{13.4 Configuração do Nginx}
+
+\textbf{nginx.conf:}
+
+\begin{lstlisting}
+server {
+    listen 80;
+    server_name churrosdavila.com.br www.churrosdavila.com.br;
+
+    location / {
+        proxy_pass http://app:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+}
+\end{lstlisting}
+
+\dica{} Note que o proxy aponta para \texttt{http://app:3000} (o nome do serviço no docker-compose.yml), não para \texttt{localhost}.
+
+\secao{13.5 Configurando HTTPS com Let's Encrypt}
+
+\textbf{Passo 1 -- Instalar Certbot na VPS}
+
+\begin{lstlisting}
+sudo apt install -y certbot python3-certbot-nginx
+\end{lstlisting}
+
+\textbf{Passo 2 -- Obter o certificado}
+
+\begin{lstlisting}
+sudo certbot --nginx -d churrosdavila.com.br -d www.churrosdavila.com.br
+\end{lstlisting}
+
+\textbf{Passo 3 -- Atualizar o nginx.conf}
+
+\begin{lstlisting}
+server {
+    listen 80;
+    server_name churrosdavila.com.br www.churrosdavila.com.br;
+    return 301 https://$server_name$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name churrosdavila.com.br www.churrosdavila.com.br;
+
+    ssl_certificate /etc/nginx/ssl/fullchain.pem;
+    ssl_certificate_key /etc/nginx/ssl/privkey.pem;
+
+    location / {
+        proxy_pass http://app:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+}
+\end{lstlisting}
+
+\secao{13.6 Domínio e DNS}
+
+Para que o domínio funcione, é necessário configurar os registros DNS no provedor de domínio:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Tipo} & \textbf{Nome} & \textbf{Valor} \\
+\midrule
+A & \texttt{@} & IP da VPS \\
+CNAME & \texttt{www} & \texttt{churrosdavila.com.br} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Fluxo completo:}
+
+\begin{enumerate}
+    \item Usuário digita \texttt{churrosdavila.com.br} no navegador
+    \item DNS resolve para o IP da VPS
+    \item Requisição chega no Nginx (porta 443)
+    \item Nginx faz proxy reverso para o container da aplicação (porta 3000)
+    \item Express processa e retorna a resposta
+    \item Nginx entrega ao usuário com HTTPS
+\end{enumerate}
+
+\secao{13.7 Comandos do Docker Compose}
+
+\begin{lstlisting}
+docker compose up -d          # Iniciar todos os servicos
+docker compose down           # Parar e remover tudo
+docker compose ps             # Status dos servicos
+docker compose logs           # Ver logs de todos
+docker compose logs app       # Ver logs apenas do app
+docker compose restart app    # Reiniciar apenas o app
+docker compose build          # Reconstruir imagens
+docker compose up -d --build  # Reconstruir e iniciar
+\end{lstlisting}
+
+\secao{13.8 Exemplo prático: Churros da Vila completo}
+
+\textbf{Estrutura do projeto na VPS:}
+
+\begin{lstlisting}
+/churros-da-vila/
++-- docker-compose.yml
++-- Dockerfile
++-- nginx.conf
++-- ssl/
+|   +-- fullchain.pem
+|   +-- privkey.pem
++-- .env
++-- server.js
++-- package.json
++-- public/
+\end{lstlisting}
+
+\textbf{Comandos para colocar tudo no ar:}
+
+\begin{lstlisting}
+# Na VPS
+cd /churros-da-vila
+docker compose up -d --build
+\end{lstlisting}
+
+\textbf{Resultado:} O sistema está rodando em \texttt{https://churrosdavila.com.br}.
+
+\secao{13.9 Vantagens e desvantagens}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Vantagens} & \textbf{Desvantagens} \\
+\midrule
+Arquitetura profissional e escalável & Configuração complexa \\
+Nginx como proxy reverso e HTTPS & Precisa gerenciar certificados SSL \\
+Docker Compose simplifica múltiplos containers & Consumo maior de recursos \\
+Fácil de atualizar (\texttt{docker compose up -d --build}) & Conhecimento de Linux e redes necessário \\
+Próximo do que se usa no mercado & Renovação do certificado SSL \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{13.10 Resumo do capítulo}
+\begin{itemize}
+    \item Docker Compose gerencia múltiplos containers com um único arquivo YAML
+    \item Nginx atua como proxy reverso e gerencia HTTPS
+    \item HTTPS é configurado com Let's Encrypt (Certbot)
+    \item Domínio aponta para a VPS via registros DNS (A e CNAME)
+    \item A arquitetura final: usuário $\rightarrow$ domínio $\rightarrow$ Nginx $\rightarrow$ container $\rightarrow$ aplicação
+\end{itemize}
+
+\secao{13.11 Exercícios propostos}
+\begin{enumerate}
+    \item \textbf{Crie} um \texttt{docker-compose.yml} para dois serviços: um app Node.js e um banco PostgreSQL.
+    \item \textbf{Explique} a diferença entre os registros DNS tipo A e CNAME.
+    \item \textbf{Responda:} por que o Nginx é necessário se a aplicação já está rodando em um container?
+    \item \textbf{Pesquise} como renovar automaticamente o certificado Let's Encrypt com Certbot.
+\end{enumerate}
+
+\begin{flushright}
+\textcolor{mutedgray}{$\blacksquare$ Capítulo concluído. No próximo capítulo, vamos fechar a Parte II com o deploy automático completo em VPS com GitHub Actions e Docker.}
+\end{flushright}
+
+%% ============================================================
+%% CAPÍTULO 14
+%% ============================================================
+\newpage
+\capitulo{Capítulo 14}{Deploy automático em VPS com GitHub Actions e Docker}
+
+\secao{Objetivo do capítulo}
+Integrar tudo que foi aprendido: criar um fluxo de CI/CD completo em que o GitHub Actions faz o deploy automático da aplicação em uma VPS usando Docker.
+
+\secao{14.1 O fluxo completo}
+
+Este é o capítulo mais avançado da apostila. O fluxo é:
+
+\begin{lstlisting}
+git push
+    |
+GitHub Actions
+    |
+SSH na VPS
+    |
+git pull
+    |
+docker compose up -d --build
+    |
+sistema atualizado
+\end{lstlisting}
+
+A cada push no repositório, a VPS recebe as alterações e a aplicação é reconstruída e atualizada automaticamente.
+
+\secao{14.2 Conceito de CI/CD}
+
+\textbf{CI} (Continuous Integration -- Integração Contínua):
+\begin{itemize}
+    \item Desenvolvedores enviam código para o repositório várias vezes ao dia
+    \item Cada envio é verificado automaticamente (testes, build)
+\end{itemize}
+
+\textbf{CD} (Continuous Deployment -- Implantação Contínua):
+\begin{itemize}
+    \item Após a verificação, o código é publicado automaticamente em produção
+\end{itemize}
+
+Neste capítulo, estamos implementando um fluxo de CD (Deploy Contínuo) para a VPS.
+
+\secao{14.3 Pré-requisitos}
+
+Antes de criar o workflow, você precisa:
+\begin{enumerate}
+    \item Uma VPS com Docker e Docker Compose instalados
+    \item O repositório do projeto com \texttt{Dockerfile} e \texttt{docker-compose.yml}
+    \item Uma chave SSH para o GitHub Actions acessar a VPS
+\end{enumerate}
+
+\secao{14.4 Criando a chave SSH para deploy}
+
+\textbf{Passo 1 -- Gerar a chave SSH (no seu computador)}
+
+\begin{lstlisting}
+ssh-keygen -t ed25519 -C "github-actions-deploy" -f deploy-key
+\end{lstlisting}
+
+Isso gera dois arquivos: \texttt{deploy-key} (chave privada) e \texttt{deploy-key.pub} (chave pública).
+
+\textbf{Passo 2 -- Adicionar a chave pública na VPS}
+
+\begin{lstlisting}
+ssh usuario@ip-da-vps
+mkdir -p ~/.ssh
+echo "chave-publica-aqui" >> ~/.ssh/authorized_keys
+\end{lstlisting}
+
+\textbf{Passo 3 -- Adicionar a chave privada no GitHub}
+
+\begin{enumerate}
+    \item No repositório, vá em \textbf{Settings $\rightarrow$ Secrets and variables $\rightarrow$ Actions}
+    \item Crie um secret chamado \texttt{SSH\_PRIVATE\_KEY} com o conteúdo do arquivo \texttt{deploy-key}
+\end{enumerate}
+
+\textbf{Passo 4 -- Criar secret com o host da VPS}
+
+Crie também as secrets:
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Secret} & \textbf{Valor} \\
+\midrule
+\texttt{SSH\_HOST} & IP da VPS \\
+\texttt{SSH\_USER} & Nome do usuário SSH na VPS \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{14.5 Criando o workflow}
+
+Arquivo \texttt{.github/workflows/deploy-vps.yml}:
+
+\begin{lstlisting}
+name: Deploy na VPS com Docker
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do codigo
+        uses: actions/checkout@v4
+
+      - name: Conectar na VPS e atualizar
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            cd /home/${{ secrets.SSH_USER }}/churros-da-vila
+            git pull origin main
+            docker compose up -d --build
+\end{lstlisting}
+
+\secao{14.6 Explicando o workflow}
+
+\begin{lstlisting}
+uses: appleboy/ssh-action@v1.0.3
+\end{lstlisting}
+Essa action permite executar comandos SSH em um servidor remoto.
+
+\begin{lstlisting}
+with:
+  host: ${{ secrets.SSH_HOST }}
+  username: ${{ secrets.SSH_USER }}
+  key: ${{ secrets.SSH_PRIVATE_KEY }}
+\end{lstlisting}
+Credenciais de acesso à VPS, lidas das secrets do GitHub.
+
+\begin{lstlisting}
+script: |
+  cd /home/ubuntu/churros-da-vila
+  git pull origin main
+  docker compose up -d --build
+\end{lstlisting}
+Comandos executados na VPS:
+\begin{enumerate}
+    \item Entra na pasta do projeto
+    \item Baixa as alterações do Git
+    \item Reconstrói e reinicia os containers
+\end{enumerate}
+
+\secao{14.7 Exemplo prático: Churros da Vila com CI/CD}
+
+A equipe configurou tudo e agora o fluxo é:
+
+\textbf{Desenvolvimento:}
+
+\begin{lstlisting}
+git add cardapio.html
+git commit -m "Atualiza precos do cardapio"
+git push origin main
+\end{lstlisting}
+
+\textbf{Automação (GitHub Actions):}
+\begin{enumerate}
+    \item Detecta o push na \texttt{main}
+    \item Conecta na VPS via SSH
+    \item Executa \texttt{git pull} para baixar as alterações
+    \item Executa \texttt{docker compose up -d --build} para atualizar
+\end{enumerate}
+
+\textbf{Resultado:}
+Em poucos minutos, o site em \texttt{https://churrosdavila.com.br} já está atualizado.
+
+\secao{14.8 Acompanhando o deploy}
+
+\begin{enumerate}
+    \item Vá na aba \textbf{Actions} do repositório no GitHub
+    \item Veja o workflow sendo executado
+    \item Clique para ver os logs detalhados
+\end{enumerate}
+
+\secao{14.9 Segurança}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Cuidado} & \textbf{Por que é importante} \\
+\midrule
+Usar chave SSH dedicada para deploy & Se vazar, você revoga apenas essa chave \\
+Nunca colocar a chave privada no repositório & Ela deve ficar apenas no GitHub Secrets \\
+Restringir o usuário SSH na VPS & Criar um usuário só para deploy, sem sudo \\
+Usar branch \texttt{main} como única fonte de deploy & Evita que branches de teste vão para produção \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{14.10 Vantagens e desvantagens}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Vantagens} & \textbf{Desvantagens} \\
+\midrule
+CI/CD completo e automatizado & Configuração inicial complexa \\
+Deploy em segundos/minutos & Dependência de chave SSH \\
+Qualquer pessoa da equipe publica com \texttt{git push} & Risco de quebrar produção com código não testado \\
+Rastreabilidade (tudo fica registrado no GitHub) & Manutenção do workflow \\
+Padrão usado no mercado & Consumo de minutos do GitHub Actions \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{14.11 Resumo do capítulo}
+\begin{itemize}
+    \item O fluxo completo: \texttt{git push} $\rightarrow$ GitHub Actions $\rightarrow$ SSH $\rightarrow$ \texttt{git pull} $\rightarrow$ \texttt{docker compose up -d --build}
+    \item CI/CD significa Integração e Implantação Contínuas
+    \item O GitHub Actions se conecta à VPS via SSH usando uma chave privada armazenada em Secrets
+    \item Toda a equipe pode publicar com um simples \texttt{git push}
+    \item É o modo mais avançado e profissional da apostila
+\end{itemize}
+
+\secao{14.12 Exercícios propostos}
+\begin{enumerate}
+    \item \textbf{Crie} uma chave SSH no seu computador e explique a diferença entre a chave pública e a privada.
+    \item \textbf{Simule} um fluxo de deploy: faça uma alteração em um projeto, commit e push, e acompanhe o workflow na aba Actions.
+    \item \textbf{Responda:} por que é importante ter um usuário SSH dedicado apenas para deploy?
+    \item \textbf{Desafio:} implemente todo o fluxo -- VPS com Docker, Docker Compose, Nginx, domínio e GitHub Actions -- para o projeto Churros da Vila (ou um projeto seu).
+\end{enumerate}
+
+\begin{flushright}
+\textcolor{mutedgray}{$\blacksquare$ Capítulo concluído. Fim da Parte II. Na Parte III, vamos explorar elementos complementares da publicação: banco de dados, domínio, DNS e presença pública.}
+\end{flushright}
+
+%% ============================================================
+%% PARTE III -- ELEMENTOS COMPLEMENTARES DA PUBLICAÇÃO
+%% ============================================================
+\newpage
+\part*{Parte III -- Elementos complementares da publicação}
+\addcontentsline{toc}{part}{Parte III -- Elementos complementares da publicação}
+
+%% ============================================================
+%% CAPÍTULO 15
+%% ============================================================
+\newpage
+\capitulo{Capítulo 15}{Banco de dados em produção}
+
+\secao{Objetivo do capítulo}
+Entender as principais formas de usar banco de dados em produção e os cuidados necessários para manter os dados seguros e disponíveis.
+
+\secao{15.1 Por que banco de dados é importante na publicação?}
+
+Nem todo projeto precisa de banco de dados. Um site institucional estático, por exemplo, não precisa. Mas quando o sistema começa a \textbf{salvar informações} -- pedidos, usuários, cadastros -- o banco de dados se torna parte essencial da publicação.
+
+\textbf{Exemplo com Churros da Vila:}
+
+O site começou como HTML estático. Depois ganhou um servidor Express. Agora a equipe quer que os clientes façam pedidos online. Para isso, o sistema precisa de um banco de dados.
+
+\begin{lstlisting}
+Versao 1 -- site estatico (sem banco)
+Versao 2 -- site com Express (sem banco)
+Versao 3 -- site com pedidos (precisa de banco)
+\end{lstlisting}
+
+\secao{15.2 Tipos de banco de dados}
+
+Para projetos web, os bancos mais comuns são:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Banco} & \textbf{Tipo} & \textbf{Indicado para} \\
+\midrule
+\textbf{SQLite} & Relacional, baseado em arquivo & Projetos pequenos, aprendizado, protótipos \\
+\textbf{PostgreSQL} & Relacional, servidor dedicado & Sistemas profissionais, muitos dados \\
+\textbf{MySQL / MariaDB} & Relacional, servidor dedicado & Sistemas web em geral, hospedagens compartilhadas \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{15.3 Onde o banco de dados pode ficar?}
+
+\subsecao{Banco local (mesmo servidor da aplicação)}
+
+O banco roda na mesma máquina que a aplicação.
+
+\begin{lstlisting}
+Aplicacao -> Banco (localhost)
+\end{lstlisting}
+
+Vantagens:
+\begin{itemize}
+    \item Baixa latência (mesma máquina)
+    \item Configuração simples
+    \item Sem custo adicional
+\end{itemize}
+
+Desvantagens:
+\begin{itemize}
+    \item Se o servidor cair, tudo cai
+    \item Consome recursos da mesma máquina
+    \item Escalabilidade limitada
+\end{itemize}
+
+\subsecao{Banco em nuvem (serviço separado)}
+
+O banco roda em um serviço especializado (ex: Render PostgreSQL, Railway MySQL, Neon, Supabase).
+
+\begin{lstlisting}
+Aplicacao -> Banco (servico externo)
+\end{lstlisting}
+
+Vantagens:
+\begin{itemize}
+    \item Escalabilidade independente
+    \item Backup gerenciado pelo provedor
+    \item Maior disponibilidade
+\end{itemize}
+
+Desvantagens:
+\begin{itemize}
+    \item Custo adicional
+    \item Latência de rede
+    \item Configuração mais complexa
+\end{itemize}
+
+\subsecao{Banco em container Docker}
+
+O banco roda em um container junto com a aplicação, gerenciado pelo Docker Compose.
+
+\begin{lstlisting}
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: churros
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
+\end{lstlisting}
+
+Vantagens:
+\begin{itemize}
+    \item Ambiente reproduzível
+    \item Fácil de subir e descer
+    \item Integrado ao fluxo de deploy
+\end{itemize}
+
+Desvantagens:
+\begin{itemize}
+    \item Dados dentro do container precisam de volume persistente
+    \item Gerenciamento de backup manual
+\end{itemize}
+
+\secao{15.4 Configuração da conexão}
+
+A aplicação nunca deve conter os dados de conexão fixos no código. Use variáveis de ambiente.
+
+\textbf{Exemplo (.env):}
+
+\begin{lstlisting}
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=churros
+DB_USER=admin
+DB_PASSWORD=senha-segura
+\end{lstlisting}
+
+\textbf{Exemplo (server.js):}
+
+\begin{lstlisting}
+const { Pool } = require('pg');
+
+const pool = new Pool({
+  host: process.env.DB_HOST,
+  port: process.env.DB_PORT,
+  database: process.env.DB_NAME,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+});
+\end{lstlisting}
+
+\secao{15.5 Volume Docker e persistência de dados}
+
+Quando um banco roda em container, os dados ficam dentro dele. Se o container for removido, os dados se perdem.
+
+Para evitar isso, usa-se \textbf{volumes} do Docker. O volume é um local no disco da máquina hospedeira que o container enxerga como se fosse uma pasta interna.
+
+\begin{lstlisting}
+volumes:
+  - pgdata:/var/lib/postgresql/data
+\end{lstlisting}
+
+Mesmo que o container seja recriado, os dados continuam no volume.
+
+\secao{15.6 Backup do banco de dados}
+
+\importante{Backup que nunca foi testado é apenas uma esperança, não uma garantia.}
+
+\textbf{Backup manual com PostgreSQL}
+
+\begin{lstlisting}
+pg_dump -U admin -d churros > backup-churros-2026-06-26.sql
+\end{lstlisting}
+
+\textbf{Backup manual com SQLite}
+
+\begin{lstlisting}
+cp churros.db backup-churros-2026-06-26.db
+\end{lstlisting}
+
+\textbf{Backup automatizado}
+
+Pode ser feito com:
+\begin{itemize}
+    \item Scripts cron no Linux
+    \item GitHub Actions (agendado)
+    \item Serviço gerenciado pelo provedor de banco em nuvem
+\end{itemize}
+
+\secao{15.7 Exemplo prático: Churros da Vila com banco}
+
+A equipe quer que os clientes façam pedidos. O banco escolhido foi \textbf{PostgreSQL} em container Docker.
+
+\textbf{docker-compose.yml:}
+
+\begin{lstlisting}
+services:
+  app:
+    build: .
+    container_name: churros-app
+    restart: always
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    container_name: churros-db
+    restart: always
+    environment:
+      POSTGRES_DB: churros
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d churros"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
+\end{lstlisting}
+
+\textbf{.env:}
+
+\begin{lstlisting}
+DB_HOST=db
+DB_PORT=5432
+DB_NAME=churros
+DB_USER=admin
+DB_PASSWORD=senha-segura-aqui
+\end{lstlisting}
+
+\dica{} Note que \texttt{DB\_HOST=db} -- o nome do serviço definido no \texttt{docker-compose.yml}. O Docker Compose cria uma rede interna onde os containers se enxergam pelo nome do serviço.
+
+\secao{15.8 Cuidados com banco em produção}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Cuidado} & \textbf{Por que é importante} \\
+\midrule
+\textbf{Senha forte} & Banco exposto é alvo de ataques \\
+\textbf{Porta fechada} & Não expor a porta do banco para internet \\
+\textbf{Backup regular} & Se o banco corromper, os dados são perdidos \\
+\textbf{Testar restauração} & Backup só é útil se puder ser restaurado \\
+\textbf{Atualizações} & Manter o banco atualizado por segurança \\
+\textbf{Recursos} & Banco consome memória e disco -- monitore \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{15.9 Resumo do capítulo}
+\begin{itemize}
+    \item Nem todo projeto precisa de banco, mas sistemas que salvam dados sim
+    \item SQLite, PostgreSQL e MySQL são as opções mais comuns
+    \item O banco pode ficar no mesmo servidor, em nuvem ou em container
+    \item Dados de conexão nunca devem ficar no código -- use variáveis de ambiente
+    \item Containers com banco precisam de volume para persistir dados
+    \item Backup regular é essencial -- e precisa ser testado
+\end{itemize}
+
+\secao{15.10 Exercícios propostos}
+\begin{enumerate}
+    \item \textbf{Pesquise} as diferenças entre SQLite e PostgreSQL. Em quais situações cada um é mais adequado?
+    \item \textbf{Configure} um banco PostgreSQL em container Docker com volume persistente.
+    \item \textbf{Crie} um script de backup simples para um banco SQLite e agende sua execução semanal.
+    \item \textbf{Responda:} por que a porta do banco não deve ficar exposta para a internet?
+    \item \textbf{Desafio:} adicione um banco de dados ao projeto Churros da Vila, crie uma tabela de pedidos e implemente uma rota para salvar um pedido.
+\end{enumerate}
+
+\begin{flushright}
+\textcolor{mutedgray}{$\blacksquare$ Capítulo concluído. No próximo capítulo, veremos domínio, DNS e HTTPS.}
+\end{flushright}
+
+%% ============================================================
+%% CAPÍTULO 16
+%% ============================================================
+\newpage
+\capitulo{Capítulo 16}{Domínio, DNS e HTTPS}
+
+\secao{Objetivo do capítulo}
+Entender como funcionam os domínios, o sistema DNS e a configuração de HTTPS com certificado SSL.
+
+\secao{16.1 O que é um domínio?}
+
+Domínio é o endereço que as pessoas digitam no navegador para acessar seu site. Exemplos:
+\begin{itemize}
+    \item \texttt{churrosdavila.com.br}
+    \item \texttt{google.com}
+    \item \texttt{github.com}
+\end{itemize}
+
+\textbf{Estrutura de um domínio:}
+
+\begin{lstlisting}
+churrosdavila.com.br
+    ^          ^   ^
+subdominio  dominio TLD
+(opcional)   principal (.br, .com, .org)
+\end{lstlisting}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Parte} & \textbf{Exemplo} & \textbf{Significado} \\
+\midrule
+\textbf{TLD} (Top-Level Domain) & \texttt{.com.br}, \texttt{.com}, \texttt{.org} & Categoria ou país \\
+\textbf{Domínio principal} & \texttt{churrosdavila} & Nome escolhido \\
+\textbf{Subdomínio} & \texttt{www} & Divisão opcional \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{16.2 O que é DNS?}
+
+\textbf{DNS} (Domain Name System) é o sistema que traduz nomes de domínio (como \texttt{churrosdavila.com.br}) em endereços IP (como \texttt{203.0.113.10}).
+
+\textbf{Analogia:} O DNS é como uma agenda de contatos. Você não decora números de telefone -- você salva pelo nome. O DNS faz a mesma coisa: você digita o nome e ele encontra o número (IP).
+
+\textbf{Fluxo básico:}
+
+\begin{lstlisting}
+Usuario digita:
+churrosdavila.com.br
+        |
+DNS consulta e descobre o IP
+        |
+Navegador acessa o IP
+        |
+Site carrega
+\end{lstlisting}
+
+\secao{16.3 Tipos de registro DNS}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Tipo} & \textbf{O que faz} & \textbf{Exemplo} \\
+\midrule
+\textbf{A} & Aponta o domínio para um endereço IPv4 & \texttt{@ $\rightarrow$ 203.0.113.10} \\
+\textbf{AAAA} & Aponta o domínio para um endereço IPv6 & \texttt{@ $\rightarrow$ 2001:db8::1} \\
+\textbf{CNAME} & Aponta o domínio para outro domínio & \texttt{www $\rightarrow$ churrosdavila.com.br} \\
+\textbf{MX} & Define o servidor de e-mail & \texttt{@ $\rightarrow$ mail.churrosdavila.com.br} \\
+\textbf{TXT} & Armazena texto (verificações, SPF) & \texttt{@ $\rightarrow$ v=spf1 include:\_spf.google.com} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Exemplo prático para o Churros da Vila:}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Tipo} & \textbf{Nome} & \textbf{Valor} \\
+\midrule
+A & \texttt{@} & \texttt{203.0.113.10} \\
+CNAME & \texttt{www} & \texttt{churrosdavila.com.br} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{16.4 Onde comprar/registrar um domínio}
+
+Os principais registradores no Brasil:
+\begin{itemize}
+    \item Registro.br -- Domínios \texttt{.com.br} (mais baratos)
+    \item GoDaddy -- Domínios internacionais
+    \item Hostinger -- Domínio + hospedagem
+    \item Cloudflare -- Revenda de domínios
+    \item Namecheap -- Domínios internacionais
+\end{itemize}
+
+\dica{} Para projetos acadêmicos, o subdomínio gratuito das plataformas (ex: \texttt{churros-da-vila.netlify.app}) já é suficiente. Domínio próprio é recomendado para projetos profissionais.
+
+\secao{16.5 O que é HTTPS?}
+
+\textbf{HTTPS} (Hypertext Transfer Protocol Secure) é a versão segura do HTTP. A comunicação entre o navegador e o servidor é \textbf{criptografada}.
+
+\begin{lstlisting}
+HTTP  -> dados em texto puro (inseguro)
+HTTPS -> dados criptografados (seguro)
+\end{lstlisting}
+
+\textbf{Por que HTTPS é importante?}
+\begin{itemize}
+    \item Protege dados do usuário (senhas, formulários, dados pessoais)
+    \item Navegadores modernos marcam sites sem HTTPS como ``Não seguro''
+    \item Melhora o ranking em mecanismos de busca (Google prioriza HTTPS)
+    \item É obrigatório para muitos recursos web modernos
+\end{itemize}
+
+\secao{16.6 O que é um certificado SSL?}
+
+O \textbf{certificado SSL} (Secure Sockets Layer) é o arquivo digital que permite a comunicação criptografada via HTTPS.
+
+\textbf{Quem emite:} Autoridades Certificadoras (CA).
+
+\textbf{Onde conseguir gratuitamente:}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Serviço} & \textbf{Como funciona} \\
+\midrule
+\textbf{Let's Encrypt} & Gratuito, válido por 90 dias, renovação automática \\
+\textbf{Cloudflare} & Certificado gratuito com proxy ativado \\
+\textbf{Plataformas (Netlify, Vercel)} & HTTPS automático, sem configuração \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{16.7 Configurando HTTPS com Let's Encrypt}
+
+\textbf{Passo 1 -- Instalar Certbot na VPS}
+
+\begin{lstlisting}
+sudo apt install -y certbot python3-certbot-nginx
+\end{lstlisting}
+
+\textbf{Passo 2 -- Obter o certificado}
+
+\begin{lstlisting}
+sudo certbot --nginx -d churrosdavila.com.br -d www.churrosdavila.com.br
+\end{lstlisting}
+
+\textbf{Passo 3 -- Verificar a renovação automática}
+
+\begin{lstlisting}
+sudo certbot renew --dry-run
+\end{lstlisting}
+
+\secao{16.8 Verificação de segurança}
+
+Você pode verificar se o HTTPS está funcionando corretamente:
+\begin{enumerate}
+    \item Acesse o site com \texttt{https://} na frente
+    \item Observe o cadeado na barra de endereços
+    \item Clique no cadeado para ver detalhes do certificado
+    \item Use ferramentas como \textbf{SSL Labs} (\texttt{https://www.ssllabs.com/ssltest/}) para teste completo
+\end{enumerate}
+
+\secao{16.9 Exemplo prático: configurando domínio para o Churros da Vila}
+
+A equipe comprou o domínio \texttt{churrosdavila.com.br} no Registro.br e quer apontar para a VPS.
+
+\textbf{Passo 1 -- Configurar os registros DNS}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Tipo} & \textbf{Nome} & \textbf{Valor} \\
+\midrule
+A & \texttt{@} & \texttt{203.0.113.10} \\
+CNAME & \texttt{www} & \texttt{churrosdavila.com.br} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Passo 2 -- Aguardar a propagação}
+
+A propagação DNS pode levar de alguns minutos a algumas horas.
+
+\textbf{Passo 3 -- Configurar HTTPS na VPS}
+
+\begin{lstlisting}
+sudo certbot --nginx -d churrosdavila.com.br -d www.churrosdavila.com.br
+\end{lstlisting}
+
+\textbf{Passo 4 -- Verificar}
+
+Acessar \texttt{https://churrosdavila.com.br} -- o cadeado deve aparecer.
+
+\secao{16.10 Fluxo completo da requisição}
+
+\begin{lstlisting}
+Usuario digita: https://churrosdavila.com.br
+               |
+        DNS consulta -> encontra IP 203.0.113.10
+               |
+        Navegador conecta na porta 443 (HTTPS)
+               |
+        Certificado SSL e validado
+               |
+        Conexao criptografada estabelecida
+               |
+        Servidor processa e retorna o site
+               |
+        Pagina carregada com seguranca
+\end{lstlisting}
+
+\secao{16.11 Vantagens e desvantagens de ter domínio próprio}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Vantagens} & \textbf{Desvantagens} \\
+\midrule
+Profissionalismo e credibilidade & Custo anual (geralmente baixo) \\
+Marca própria no endereço & Configuração DNS pode ser confusa \\
+Melhor para SEO & Propagação pode levar horas \\
+Liberdade para trocar de hospedagem & Precisa renovar periodicamente \\
+E-mails personalizados & Gerenciamento adicional \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{16.12 Resumo do capítulo}
+\begin{itemize}
+    \item Domínio é o endereço do site na internet
+    \item DNS traduz domínio em IP
+    \item Registros A (IP) e CNAME (apontamento) são os mais comuns
+    \item HTTPS criptografa a comunicação entre navegador e servidor
+    \item Let's Encrypt oferece certificados SSL gratuitos
+    \item Ter domínio próprio transmite profissionalismo
+\end{itemize}
+
+\secao{16.13 Exercícios propostos}
+\begin{enumerate}
+    \item \textbf{Pesquise} o preço de um domínio \texttt{.com.br} no Registro.br.
+    \item \textbf{Consulte} o DNS de um site conhecido usando o comando \texttt{nslookup} ou \texttt{dig} no terminal.
+    \item \textbf{Explique} a diferença entre um registro A e um registro CNAME.
+    \item \textbf{Responda:} por que sites sem HTTPS são marcados como ``Não seguro'' pelos navegadores?
+    \item \textbf{Desafio:} simule o fluxo completo da requisição desenhando um diagrama com as etapas desde a digitação do domínio até o carregamento da página.
+\end{enumerate}
+
+\begin{flushright}
+\textcolor{mutedgray}{$\blacksquare$ Capítulo concluído. No próximo capítulo, veremos presença pública, SEO básico e páginas obrigatórias.}
+\end{flushright}
+
+%% ============================================================
+%% CAPÍTULO 17
+%% ============================================================
+\newpage
+\capitulo{Capítulo 17}{Presença pública, SEO básico e páginas obrigatórias}
+
+\secao{Objetivo do capítulo}
+Mostrar que um sistema publicado não deve ser apenas funcional -- ele precisa ser compreensível para usuários, navegadores, buscadores e responsáveis pelo projeto.
+
+\secao{17.1 Por que presença pública importa?}
+
+Um sistema publicado na internet será acessado por pessoas reais. Elas precisam entender:
+\begin{itemize}
+    \item \textbf{O que é este site?}
+    \item \textbf{Como navegar?}
+    \item \textbf{O que fazer se algo der errado?}
+    \item \textbf{Quem é o responsável?}
+\end{itemize}
+
+Além disso, mecanismos de busca (Google, Bing) precisam encontrar e entender o conteúdo. É aí que entra o \textbf{SEO básico}.
+
+\dica{} SEO, privacidade e termos de uso são assuntos que precisam de estudo próprio. Nesta apostila, eles aparecem apenas como elementos básicos que devem ser lembrados quando um projeto vai para o ar.
+
+\secao{17.2 SEO básico}
+
+\textbf{SEO} (Search Engine Optimization -- Otimização para Mecanismos de Busca) é o conjunto de práticas que ajudam um site a aparecer nos resultados de busca.
+
+\subsecao{Title}
+
+O título da página aparece na aba do navegador e nos resultados de busca. Deve ser descritivo.
+
+\begin{lstlisting}
+<title>Churros da Vila | Cardapio e pedidos online</title>
+\end{lstlisting}
+
+\subsecao{Meta description}
+
+A descrição aparece abaixo do título nos resultados de busca.
+
+\begin{lstlisting}
+<meta name="description" content="Site oficial do Churros da Vila, com cardapio, informacoes e pedidos de churros artesanais.">
+\end{lstlisting}
+
+\subsecao{Cabeçalhos (headings)}
+
+Use \texttt{h1}, \texttt{h2}, \texttt{h3} de forma hierárquica. O \texttt{h1} deve conter o tema principal da página.
+
+\begin{lstlisting}
+<h1>Cardapio do Churros da Vila</h1>
+  <h2>Churros Doces</h2>
+    <h3>Churros de Doce de Leite</h3>
+    <h3>Churros de Chocolate</h3>
+  <h2>Churros Salgados</h2>
+\end{lstlisting}
+
+\subsecao{Links com texto descritivo}
+
+Em vez de ``clique aqui'', use o próprio destino como texto do link.
+
+\begin{lstlisting}
+<!-- Evite -->
+<a href="cardapio.html">Clique aqui</a> para ver o cardapio.
+
+<!-- Prefira -->
+<a href="cardapio.html">Veja nosso cardapio completo</a>.
+\end{lstlisting}
+
+\subsecao{Imagens com atributo alt}
+
+O \texttt{alt} descreve a imagem para acessibilidade e para mecanismos de busca.
+
+\begin{lstlisting}
+<img src="img/churros-doce-leite.jpg" alt="Churros recheado com doce de leite">
+\end{lstlisting}
+
+\secao{17.3 Favicon}
+
+O favicon é o pequeno ícone que aparece na aba do navegador. Ele dá identidade visual ao site.
+
+\begin{lstlisting}
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+\end{lstlisting}
+
+\dica{} Use geradores gratuitos como favicon.io para criar um favicon a partir de uma imagem ou texto.
+
+\secao{17.4 robots.txt}
+
+O \texttt{robots.txt} instrui os robôs de busca sobre quais páginas podem ou não ser indexadas.
+
+\textbf{Exemplo básico:}
+
+\begin{lstlisting}
+User-agent: *
+Allow: /
+
+Sitemap: https://churrosdavila.com.br/sitemap.xml
+\end{lstlisting}
+
+\textbf{Bloqueando páginas internas:}
+
+\begin{lstlisting}
+User-agent: *
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /api/
+\end{lstlisting}
+
+\secao{17.5 sitemap.xml}
+
+O \texttt{sitemap.xml} lista todas as páginas do site para ajudar os buscadores a encontrá-las.
+
+\begin{lstlisting}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://churrosdavila.com.br/</loc>
+  </url>
+  <url>
+    <loc>https://churrosdavila.com.br/cardapio.html</loc>
+  </url>
+  <url>
+    <loc>https://churrosdavila.com.br/sobre.html</loc>
+  </url>
+  <url>
+    <loc>https://churrosdavila.com.br/contato.html</loc>
+  </url>
+</urlset>
+\end{lstlisting}
+
+\secao{17.6 Página 404}
+
+Quando um usuário tenta acessar uma página que não existe, uma página 404 amigável ajuda a não perder o visitante.
+
+\textbf{Elementos de uma boa página 404:}
+\begin{itemize}
+    \item Mensagem clara explicando o erro
+    \item Link para a página inicial
+    \item Links para páginas importantes
+    \item Tom amigável, não técnico
+\end{itemize}
+
+\textbf{Exemplo:}
+
+\begin{lstlisting}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Pagina nao encontrada -- Churros da Vila</title>
+</head>
+<body>
+  <main style="text-align: center; padding: 60px 20px;">
+    <h1>404</h1>
+    <p>Ops! Parece que este churros derreteu.</p>
+    <p>A pagina que voce procurou nao existe ou foi removida.</p>
+    <nav>
+      <a href="index.html">Voltar para o inicio</a>
+      <a href="cardapio.html">Ver o cardapio</a>
+      <a href="contato.html">Fale conosco</a>
+    </nav>
+  </main>
+</body>
+</html>
+\end{lstlisting}
+
+\secao{17.7 Página sobre}
+
+A página ``Sobre'' apresenta o projeto e seus responsáveis.
+
+\textbf{O que colocar:}
+\begin{itemize}
+    \item Quem somos / objetivo do projeto
+    \item Breve histórico
+    \item Tecnologias utilizadas
+    \item Informações de contato
+\end{itemize}
+
+\textbf{Exemplo:}
+
+\begin{lstlisting}
+<main>
+  <h1>Sobre o Churros da Vila</h1>
+  <p>O Churros da Vila nasceu em 2024 como um projeto de
+  estudantes do curso tecnico em TI.</p>
+  <p>O objetivo era criar um site funcional para uma loja real,
+  aplicando conceitos de desenvolvimento web, banco de dados
+  e publicacao.</p>
+  <h2>Tecnologias utilizadas</h2>
+  <ul>
+    <li>HTML5, CSS3, JavaScript</li>
+    <li>Node.js com Express</li>
+    <li>PostgreSQL</li>
+    <li>Docker</li>
+  </ul>
+  <p><strong>Equipe:</strong> Alunos do 2o ano do Curso
+  Tecnico em TI -- Senac 2026</p>
+</main>
+\end{lstlisting}
+
+\secao{17.8 Página de contato}
+
+Permite que usuários entrem em contato com a equipe.
+
+\secao{17.9 Política de privacidade}
+
+Documento que informa como os dados dos usuários são tratados.
+
+\textbf{Conteúdos mínimos:}
+\begin{itemize}
+    \item Quais dados são coletados
+    \item Como são utilizados
+    \item Com quem são compartilhados
+    \item Como o usuário pode solicitar exclusão
+    \item Canal de contato do responsável
+\end{itemize}
+
+\secao{17.10 Termos de uso}
+
+Documento que estabelece as regras para uso do site.
+
+\textbf{Conteúdos mínimos:}
+\begin{itemize}
+    \item Objetivo do site
+    \item Direitos e deveres do usuário
+    \item Direitos e deveres do mantenedor
+    \item Limitação de responsabilidade
+\end{itemize}
+
+\secao{17.11 Acessibilidade básica}
+
+Acessibilidade web significa tornar o site utilizável por \textbf{todas as pessoas}, incluindo aquelas com deficiências.
+
+\textbf{Práticas básicas de acessibilidade:}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Prática} & \textbf{Como fazer} \\
+\midrule
+\textbf{Texto alternativo em imagens} & Use o atributo \texttt{alt} \\
+\textbf{Contraste adequado} & Texto escuro sobre fundo claro (e vice-versa) \\
+\textbf{Navegação por teclado} & Todos os elementos devem ser acessíveis com Tab \\
+\textbf{Rótulos em formulários} & Use \texttt{label} associado a cada campo \\
+\textbf{Títulos hierárquicos} & \texttt{h1 $\rightarrow$ h2 $\rightarrow$ h3} de forma estruturada \\
+\textbf{Idioma definido} & \texttt{<html lang="pt-BR">} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{17.12 Exemplo prático: página inicial completa do Churros da Vila}
+
+\begin{lstlisting}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Churros da Vila | Churros artesanais</title>
+  <meta name="description" content="Site oficial do Churros da Vila, com cardapio, informacoes e pedidos de churros artesanais.">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header>
+    <img src="img/logo.png" alt="Logotipo Churros da Vila">
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="cardapio.html">Cardapio</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Bem-vindo ao Churros da Vila</h1>
+    <p>Os melhores churros artesanais da regiao! Faca seu pedido e receba em casa.</p>
+    <a href="cardapio.html" class="botao">Ver cardapio</a>
+  </main>
+  <footer>
+    <p>&copy; 2026 Churros da Vila. Todos os direitos reservados.</p>
+    <p>
+      <a href="privacidade.html">Politica de Privacidade</a> |
+      <a href="termos.html">Termos de Uso</a>
+    </p>
+  </footer>
+</body>
+</html>
+\end{lstlisting}
+
+\secao{17.13 Vantagens de investir em presença pública}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Elemento} & \textbf{Benefício} \\
+\midrule
+SEO básico & Mais visitantes vindos de buscadores \\
+Página 404 & Menos usuários perdidos \\
+Página sobre & Credibilidade e transparência \\
+Política de privacidade & Conformidade legal e confiança \\
+Acessibilidade & Inclusão e alcance maior \\
+Favicon & Identidade visual na aba do navegador \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{17.14 Resumo do capítulo}
+\begin{itemize}
+    \item SEO básico ajuda o site a ser encontrado em mecanismos de busca
+    \item Title, meta description, cabeçalhos e alt de imagens são o mínimo de SEO
+    \item \texttt{robots.txt} e \texttt{sitemap.xml} orientam os buscadores
+    \item Página 404 amigável evita que o usuário desista do site
+    \item Páginas sobre, contato, privacidade e termos são esperadas em sites profissionais
+    \item Acessibilidade básica torna o site utilizável por mais pessoas
+\end{itemize}
+
+\secao{17.15 Exercícios propostos}
+\begin{enumerate}
+    \item \textbf{Audite} um site conhecido: veja o title, meta description, se tem favicon, se tem página 404.
+    \item \textbf{Crie} um \texttt{sitemap.xml} para o projeto Churros da Vila com 5 páginas.
+    \item \textbf{Escreva} uma política de privacidade simplificada para um projeto seu.
+    \item \textbf{Teste} a acessibilidade de um site usando a extensão Lighthouse do Chrome.
+    \item \textbf{Desafio:} implemente todas as páginas e elementos de presença pública para um projeto seu e publique em uma das plataformas da Parte II.
+\end{enumerate}
+
+\begin{flushright}
+\textcolor{mutedgray}{$\blacksquare$ Capítulo concluído. Fim da Parte III. Na Parte IV, vamos explorar o que vem depois que o sistema está no ar: atualizações, manutenção, backup e testes.}
+\end{flushright}
+
+%% ============================================================
+%% PARTE IV -- DEPOIS QUE O SISTEMA ESTÁ NO AR
+%% ============================================================
+\newpage
+\part*{Parte IV -- Depois que o sistema está no ar}
+\addcontentsline{toc}{part}{Parte IV -- Depois que o sistema está no ar}
+
+%% ============================================================
+%% CAPÍTULO 18
+%% ============================================================
+\newpage
+\capitulo{Capítulo 18}{Atualização, versão e rollback}
+
+\secao{Objetivo do capítulo}
+Entender que publicar uma vez não encerra o trabalho -- é preciso saber versionar, atualizar com segurança e ter um plano para voltar atrás se algo der errado.
+
+\secao{18.1 Publicar é só o começo}
+
+Muitos alunos pensam que publicar o sistema é o fim do projeto. Na prática, é o início de uma nova fase.
+
+Depois que o sistema está no ar:
+\begin{itemize}
+    \item Novas funcionalidades serão adicionadas
+    \item Erros serão encontrados e corrigidos
+    \item O conteúdo precisará ser atualizado
+    \item O ambiente de produção precisará de manutenção
+\end{itemize}
+
+Cada alteração em produção envolve \textbf{risco}. Uma atualização mal feita pode derrubar o sistema ou introduzir erros.
+
+\dica{} \textbf{Mensagem principal:} Todo deploy tem risco. Antes de atualizar produção, é preciso saber o que mudou e como voltar caso algo dê errado.
+
+\secao{18.2 Versionamento}
+
+Versionar significa identificar cada versão do sistema com um número único, permitindo rastrear o que mudou ao longo do tempo.
+
+\textbf{Exemplo de versões do Churros da Vila:}
+
+\begin{lstlisting}
+v1.0.0 -- site institucional
+v1.1.0 -- cardapio atualizado com novos itens
+v1.2.0 -- formulario de contato implementado
+v2.0.0 -- sistema de pedidos online lancado
+v2.0.1 -- correcao de erro no calculo do frete
+v2.1.0 -- pagina de login para clientes
+\end{lstlisting}
+
+\subsecao{Versionamento semântico (SemVer)}
+
+Um formato amplamente usado:
+
+\begin{lstlisting}
+vMAJOR.MINOR.PATCH
+\end{lstlisting}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Parte} & \textbf{Quando incrementar} & \textbf{Exemplo} \\
+\midrule
+\textbf{MAJOR} & Mudanças que quebram compatibilidade & \texttt{v1.0.0 $\rightarrow$ v2.0.0} \\
+\textbf{MINOR} & Novas funcionalidades compatíveis & \texttt{v1.0.0 $\rightarrow$ v1.1.0} \\
+\textbf{PATCH} & Correções de bugs & \texttt{v1.0.0 $\rightarrow$ v1.0.1} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{18.3 Changelog}
+
+O \textbf{changelog} é um arquivo que registra todas as mudanças de cada versão do sistema.
+
+\textbf{Exemplo (CHANGELOG.md):}
+
+\begin{lstlisting}
+# Changelog
+
+## [2.0.0] -- 2026-06-15
+### Adicionado
+- Sistema de pedidos online
+- Login de clientes
+- Integracao com banco PostgreSQL
+
+## [1.2.0] -- 2026-05-20
+### Adicionado
+- Formulario de contato funcional
+- Pagina de privacidade e termos
+
+## [1.1.0] -- 2026-05-01
+### Alterado
+- Cardapio atualizado com novos sabores
+- Precos revisados
+
+## [1.0.0] -- 2026-04-15
+### Adicionado
+- Primeira versao do site
+- Paginas: inicial, cardapio, sobre
+- Layout responsivo
+\end{lstlisting}
+
+\secao{18.4 Ambiente de teste (staging)}
+
+Antes de publicar uma alteração em produção, o ideal é testá-la em um \textbf{ambiente de teste} (também chamado de \textbf{staging}).
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Ambiente} & \textbf{Finalidade} & \textbf{Quem acessa} \\
+\midrule
+\textbf{Desenvolvimento} & Codificar e testar localmente & Desenvolvedores \\
+\textbf{Teste / Staging} & Testar em ambiente similar à produção & Equipe interna \\
+\textbf{Produção} & Usuários finais & Público \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Prática recomendada:}
+
+\begin{lstlisting}
+Desenvolvimento -> Teste (staging) -> Producao
+\end{lstlisting}
+
+\secao{18.5 Estratégias de atualização}
+
+\subsecao{Substituição direta}
+
+A versão antiga é substituída pela nova.
+
+\begin{lstlisting}
+v1.0 -> para o servico -> sobe v2.0
+\end{lstlisting}
+
+\textbf{Risco:} Se a nova versão falhar, o sistema fica fora do ar até o rollback.
+
+\subsecao{Blue-Green Deployment}
+
+Duas versões (azul e verde) ficam disponíveis. Uma atende produção; a outra recebe a nova versão.
+
+\begin{lstlisting}
+Antes:  Azul (v1.0 ativa)   |   Verde (vazia)
+Durante: Azul (v1.0 ativa)  |   Verde (v2.0 sendo testada)
+Depois: Azul (vazia)        |   Verde (v2.0 ativa)
+\end{lstlisting}
+
+\dica{} Para projetos acadêmicos, a substituição direta é suficiente. Blue-green é um conceito profissional para referência futura.
+
+\secao{18.6 Rollback}
+
+\textbf{Rollback} é o processo de voltar para uma versão anterior do sistema quando a nova versão apresenta problemas.
+
+\subsecao{Rollback com Git}
+
+\begin{lstlisting}
+# Ver historico de commits
+git log --oneline
+
+# Voltar para um commit especifico (local)
+git revert HEAD
+
+# Forcar volta do remoto (cuidado!)
+git reset --hard v1.0.0
+git push --force
+\end{lstlisting}
+
+\subsecao{Rollback com Docker}
+
+\begin{lstlisting}
+# Voltar para a versao anterior da imagem
+docker compose down
+docker compose up -d
+\end{lstlisting}
+
+\subsecao{Rollback com GitHub Actions}
+
+No GitHub Actions, workflows anteriores podem ser reexecutados:
+\begin{enumerate}
+    \item Vá em \textbf{Actions} no repositório
+    \item Encontre o último workflow que funcionou
+    \item Clique em \textbf{Re-run all jobs}
+\end{enumerate}
+
+\secao{18.7 Exemplo prático: o erro no cardápio}
+
+A equipe do Churros da Vila atualizou o cardápio, mas acidentalmente quebrou o layout da página.
+
+\textbf{Situação:}
+\begin{enumerate}
+    \item Versão \texttt{v1.1.0} está no ar e funcionando
+    \item Equipe lança \texttt{v1.2.0} com novos sabores
+    \item Usuários relatam que a página do cardápio está desconfigurada
+    \item Equipe decide fazer rollback
+\end{enumerate}
+
+\textbf{Solução com Git:}
+
+\begin{lstlisting}
+git log --oneline
+git revert HEAD --no-edit
+git push origin main
+\end{lstlisting}
+
+\textbf{Solução com Docker:}
+
+\begin{lstlisting}
+git checkout v1.1.0
+docker compose up -d --build
+\end{lstlisting}
+
+\secao{18.8 Janela de manutenção}
+
+Para atualizações que exigem parada do sistema, é importante comunicar os usuários com antecedência.
+
+\textbf{Exemplo de aviso:}
+
+\begin{lstlisting}
+Manutencao programada
+
+O Churros da Vila estara em manutencao no dia 30/06/2026,
+das 02h as 04h. Durante este periodo, o sistema pode ficar
+indisponivel.
+
+Pedimos desculpas pelo transtorno.
+\end{lstlisting}
+
+\secao{18.9 Vantagens e desvantagens}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Prática} & \textbf{Vantagem} & \textbf{Desvantagem} \\
+\midrule
+Versionar & Rastreabilidade total & Exige disciplina \\
+Changelog & Transparência com a equipe & Precisa ser mantido atualizado \\
+Ambiente de staging & Testes seguros antes de produção & Custo e tempo adicionais \\
+Rollback planejado & Recuperação rápida de falhas & Pode perder dados recentes \\
+Janela de manutenção & Comunicação clara com usuários & Indisponibilidade temporária \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{18.10 Resumo do capítulo}
+\begin{itemize}
+    \item Publicar não é o fim -- é o começo da fase de operação
+    \item Versionamento semântico (MAJOR.MINOR.PATCH) organiza as versões
+    \item Changelog documenta o que mudou em cada versão
+    \item Ambiente de teste (staging) reduz riscos antes de produção
+    \item Rollback é o plano de volta para versões anteriores
+    \item Janelas de manutenção comunicam indisponibilidade aos usuários
+\end{itemize}
+
+\secao{18.11 Exercícios propostos}
+\begin{enumerate}
+    \item \textbf{Crie} um arquivo \texttt{CHANGELOG.md} para um projeto seu com pelo menos 3 versões hipotéticas.
+    \item \textbf{Explique} a diferença entre MAJOR, MINOR e PATCH no versionamento semântico.
+    \item \textbf{Simule} um rollback: faça um commit com erro em um repositório de teste e desfaça a alteração com \texttt{git revert}.
+    \item \textbf{Responda:} por que é importante testar em um ambiente de staging antes de publicar em produção?
+    \item \textbf{Desafio:} crie um fluxo de CI/CD com GitHub Actions que publique automaticamente em um ambiente de staging e, após aprovação manual, publique em produção.
+\end{enumerate}
+
+\begin{flushright}
+\textcolor{mutedgray}{$\blacksquare$ Capítulo concluído. No próximo capítulo, veremos pós-produção, manutenção e continuidade.}
+\end{flushright}
+
+%% ============================================================
+%% CAPÍTULO 19
+%% ============================================================
+\newpage
+\capitulo{Capítulo 19}{Pós-produção, manutenção e continuidade}
+
+\secao{Objetivo do capítulo}
+Explicar que depois da publicação começa a fase de operação, e que manter um sistema no ar exige cuidados contínuos.
+
+\secao{19.1 Publicar é o começo da operação}
+
+Quando o sistema vai para o ar, inicia-se a fase de \textbf{operação}. É como ligar uma loja física: o trabalho não acaba na inauguração.
+
+Com sistemas web é a mesma coisa. A publicação é apenas o marco inicial. Depois dela, vêm as perguntas:
+\begin{itemize}
+    \item O site continua funcionando?
+    \item Os pedidos estão sendo salvos?
+    \item Existe backup dos pedidos?
+    \item O domínio vence quando?
+    \item O certificado HTTPS está ativo?
+    \item Quem atualiza o sistema?
+    \item Como voltar se uma atualização quebrar?
+\end{itemize}
+
+\dica{} Pós-produção é um tema amplo. Esta apostila apenas apresenta o caminho. Em um estudo mais avançado, entram monitoramento, observabilidade, logs, segurança, escalabilidade, banco de dados, backup automatizado e plano de recuperação.
+
+\secao{19.2 Áreas de atenção na pós-produção}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Área} & \textbf{O que envolve} \\
+\midrule
+\textbf{Disponibilidade} & O sistema está online e acessível? \\
+\textbf{Segurança} & O sistema está protegido contra ameaças? \\
+\textbf{Dados} & Os dados estão sendo salvos e com backup? \\
+\textbf{Atualizações} & O sistema e suas dependências estão atualizados? \\
+\textbf{Custos} & As contas de hospedagem, domínio e serviços estão em dia? \\
+\textbf{Responsabilidade} & Quem é o responsável técnico pelo sistema? \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{19.3 Disponibilidade}
+
+Um sistema publicado deve ficar online \textbf{24 horas por dia, 7 dias por semana} (24/7).
+
+\textbf{O que pode derrubar um sistema:}
+\begin{itemize}
+    \item Queda de energia no data center
+    \item Erro em atualização
+    \item Esgotamento de recursos (disco cheio, memória)
+    \item Ataques (DDoS, tentativas de invasão)
+    \item Certificado SSL expirado
+    \item Domínio não renovado
+\end{itemize}
+
+\textbf{Como mitigar:}
+\begin{itemize}
+    \item Usar serviços com boa reputação de uptime
+    \item Monitorar o sistema
+    \item Ter um plano de resposta para incidentes
+    \item Manter backups para recuperação rápida
+\end{itemize}
+
+\secao{19.4 Segurança}
+
+Manter um sistema seguro é um trabalho contínuo.
+
+\textbf{Práticas mínimas de segurança:}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Prática} & \textbf{Descrição} \\
+\midrule
+\textbf{Atualizações} & Manter sistema, bibliotecas e Docker images atualizados \\
+\textbf{Senhas fortes} & Usar senhas diferentes para cada serviço \\
+\textbf{Portas fechadas} & Expor apenas as portas necessárias (80, 443) \\
+\textbf{HTTPS} & Manter certificado SSL ativo \\
+\textbf{Secrets} & Nunca expor senhas, tokens ou chaves \\
+\textbf{Backup} & Ter cópia dos dados em local seguro \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{19.5 Custos recorrentes}
+
+Manter um sistema no ar tem custos que precisam ser lembrados:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Item} & \textbf{Frequência} & \textbf{Exemplo de custo} \\
+\midrule
+Domínio & Anual & \textasciitilde{}R\$ 40 (\texttt{.com.br}) \\
+Hospedagem / VPS & Mensal & \textasciitilde{}R\$ 20 a R\$ 100 \\
+Certificado SSL & Gratuito (Let's Encrypt) & R\$ 0 \\
+Banco de dados em nuvem & Mensal & \textasciitilde{}R\$ 0 a R\$ 50 \\
+Serviços extras (API, CDN) & Mensal & Variável \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\dica{} Para projetos acadêmicos, plataformas gratuitas (GitHub Pages, Netlify, Cloudflare Pages) eliminam a maioria dos custos.
+
+\secao{19.6 Renovação de domínio}
+
+Se o domínio não for renovado, o site simplesmente para de funcionar. O domínio pode ser comprado por outra pessoa.
+
+\textbf{Dicas:}
+\begin{itemize}
+    \item Renovar com antecedência
+    \item Ativar renovação automática
+    \item Manter um lembrete no calendário
+    \item Manter os dados de contato do registrante atualizados
+\end{itemize}
+
+\secao{19.7 Renovação de certificado SSL}
+
+Certificados do Let's Encrypt expiram a cada \textbf{90 dias}. A renovação é automática se o Certbot estiver configurado.
+
+\textbf{Verificar renovação automática:}
+
+\begin{lstlisting}
+sudo certbot renew --dry-run
+\end{lstlisting}
+
+\secao{19.8 Responsável técnico}
+
+Todo sistema publicado deveria ter um \textbf{responsável técnico} -- a pessoa ou equipe que responde por ele.
+
+\textbf{Funções do responsável técnico:}
+\begin{itemize}
+    \item Manter o sistema funcionando
+    \item Aplicar atualizações de segurança
+    \item Gerenciar backups
+    \item Responder a incidentes
+    \item Renovar domínio e certificado
+    \item Planejar evolução do sistema
+\end{itemize}
+
+\importante{Em projetos acadêmicos, o professor e a equipe do projeto dividem essa responsabilidade. É importante definir claramente quem faz o quê.}
+
+\secao{19.9 Limites de uso}
+
+Toda plataforma de hospedagem tem limites. É importante conhecê-los para não ser surpreendido.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Recurso} & \textbf{Limite comum em planos gratuitos} \\
+\midrule
+Armazenamento & 1 GB (GitHub Pages) a 500 MB (Netlify) \\
+Transferência mensal & 100 GB (Netlify) \\
+Minutos de build & 300 min/mês (Netlify) \\
+Requisições & 100 mil/dia (Cloudflare) \\
+Banco de dados & 500 MB (Render) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{19.10 Exemplo prático: rotina de manutenção do Churros da Vila}
+
+A equipe definiu uma rotina de manutenção para o sistema:
+
+\textbf{Semanal:}
+\begin{itemize}
+    \item Verificar se o site está online
+    \item Testar o formulário de contato
+    \item Verificar se novos pedidos estão sendo salvos
+\end{itemize}
+
+\textbf{Mensal:}
+\begin{itemize}
+    \item Revisar logs do servidor
+    \item Verificar espaço em disco
+    \item Testar backup de restauração
+\end{itemize}
+
+\textbf{Trimestral:}
+\begin{itemize}
+    \item Atualizar sistema e dependências
+    \item Renovar certificado SSL (se não automático)
+    \item Revisar custos
+\end{itemize}
+
+\textbf{Anual:}
+\begin{itemize}
+    \item Renovar domínio
+    \item Revisar política de privacidade e termos
+    \item Planejar novas versões
+\end{itemize}
+
+\secao{19.11 Vantagens e desvantagens de manter um sistema}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Vantagens} & \textbf{Desvantagens} \\
+\midrule
+Sistema disponível para usuários & Custos recorrentes \\
+Aprendizado contínuo & Responsabilidade contínua \\
+Portfólio real & Tempo de manutenção \\
+Possibilidade de evolução & Risco de segurança \\
+Experiência profissional & Necessidade de monitoramento \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{19.12 Resumo do capítulo}
+\begin{itemize}
+    \item Publicar é o começo da operação, não o fim
+    \item Disponibilidade, segurança, dados, custos e responsabilidade são áreas de atenção
+    \item Domínio e certificado SSL precisam ser renovados periodicamente
+    \item Todo sistema deve ter um responsável técnico definido
+    \item Plataformas gratuitas têm limites de uso -- é preciso conhecê-los
+    \item Uma rotina de manutenção (semanal, mensal, trimestral) ajuda a prevenir problemas
+\end{itemize}
+
+\secao{19.13 Exercícios propostos}
+\begin{enumerate}
+    \item \textbf{Crie} uma rotina de manutenção para um projeto seu, definindo tarefas semanais, mensais e trimestrais.
+    \item \textbf{Pesquise} os limites do plano gratuito de duas plataformas de hospedagem e compare.
+    \item \textbf{Responda:} por que é importante definir um responsável técnico para o sistema?
+    \item \textbf{Simule} um cenário: o certificado SSL do site expirou e os usuários estão vendo ``Não seguro''. Qual deve ser o plano de ação?
+    \item \textbf{Desafio:} crie um documento de ``Plano de operação'' para o Churros da Vila, listando responsáveis, custos, cronograma de manutenção e procedimentos de emergência.
+\end{enumerate}
+
+\begin{flushright}
+\textcolor{mutedgray}{$\blacksquare$ Capítulo concluído. No próximo capítulo, veremos backup e restauração.}
+\end{flushright}
+
+%% ============================================================
+%% CAPÍTULO 20
+%% ============================================================
+\newpage
+\capitulo{Capítulo 20}{Backup e restauração}
+
+\secao{Objetivo do capítulo}
+Aprender a importância do backup, os tipos de dados que devem ser salvos e como testar a restauração.
+
+\secao{20.1 Por que backup é importante?}
+
+Dados digitais podem ser perdidos por vários motivos:
+\begin{itemize}
+    \item Falha no disco do servidor
+    \item Erro humano (excluir arquivo sem querer)
+    \item Ataque (ransomware, invasão)
+    \item Erro em atualização que corrompe dados
+    \item Incêndio, enchente ou roubo no data center
+\end{itemize}
+
+\textbf{Backup é a cópia dos dados em um local separado.} Se o original for perdido, a cópia pode ser restaurada.
+
+\importante{Mensagem principal: Backup que nunca foi testado é apenas uma esperança, não uma garantia.}
+
+\secao{20.2 O que deve ter backup?}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Tipo de dado} & \textbf{Exemplo} \\
+\midrule
+\textbf{Arquivos do site} & HTML, CSS, JS, imagens \\
+\textbf{Banco de dados} & Pedidos, usuários, cadastros \\
+\textbf{Configurações} & \texttt{.env}, \texttt{nginx.conf}, \texttt{docker-compose.yml} \\
+\textbf{Variáveis de ambiente} & Senhas, chaves de API, tokens \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{20.3 Backup de arquivos}
+
+Os arquivos do site geralmente estão em um repositório Git. Nesse caso, o próprio Git já é uma forma de backup.
+
+\textbf{Recomendação:}
+\begin{itemize}
+    \item Manter o código no GitHub (ou similar)
+    \item Ter um clone local em outro computador
+\end{itemize}
+
+\secao{20.4 Backup de banco de dados}
+
+\textbf{Backup com PostgreSQL (pg\_dump)}
+
+\begin{lstlisting}
+pg_dump -U admin -d churros > backup-churros-$(date +%Y-%m-%d).sql
+\end{lstlisting}
+
+\textbf{Backup com SQLite}
+
+\begin{lstlisting}
+cp churros.db backup-churros-$(date +%Y-%m-%d).db
+\end{lstlisting}
+
+\textbf{Backup com MySQL/MariaDB (mysqldump)}
+
+\begin{lstlisting}
+mysqldump -u admin -p churros > backup-churros-2026-06-26.sql
+\end{lstlisting}
+
+\dica{} O \texttt{\$(date +\%Y-\%m-\%d)} insere a data no nome do arquivo automaticamente.
+
+\secao{20.5 Backup de configurações}
+
+Arquivos de configuração são pequenos, mas essenciais. Perdê-los significa ter que configurar tudo de novo.
+
+\textbf{O que salvar:}
+
+\begin{lstlisting}
+.env
+nginx.conf
+docker-compose.yml
+Dockerfile
+\end{lstlisting}
+
+\secao{20.6 Onde armazenar os backups}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Local} & \textbf{Vantagem} & \textbf{Desvantagem} \\
+\midrule
+\textbf{No próprio servidor} & Acesso rápido & Se o servidor queimar, perde tudo \\
+\textbf{Download local} & Controle total & Precisa lembrar de baixar \\
+\textbf{Nuvem (Google Drive, Dropbox)} & Acessível de qualquer lugar & Depende de internet \\
+\textbf{Serviço especializado} & Backup automatizado & Custo adicional \\
+\textbf{Outro servidor / VPS} & Redundância & Custo e configuração \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\dica{} \textbf{Regra 3-2-1:} Tenha pelo menos \textbf{3} cópias dos dados, em \textbf{2} tipos de mídia diferentes, com \textbf{1} cópia fora do local principal.
+
+\secao{20.7 Automatizando backups}
+
+\textbf{Com cron no Linux}
+
+\begin{lstlisting}
+# Editar o crontab
+crontab -e
+
+# Adicionar: backup do banco todo dia as 3h
+0 3 * * * pg_dump -U admin -d churros > /backups/churros-$(date +\%Y-\%m-\%d).sql
+
+# Adicionar: remover backups com mais de 30 dias
+0 4 * * * find /backups -name "*.sql" -mtime +30 -delete
+\end{lstlisting}
+
+\textbf{Com GitHub Actions (backup agendado)}
+
+\begin{lstlisting}
+name: Backup do banco
+
+on:
+  schedule:
+    - cron: "0 3 * * *" # Todo dia as 3h
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Conectar na VPS e fazer backup
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            pg_dump -U admin -d churros > /backups/churros-$(date +%Y-%m-%d).sql
+            find /backups -name "*.sql" -mtime +30 -delete
+\end{lstlisting}
+
+\secao{20.8 Teste de restauração}
+
+Ter o backup não é suficiente. É preciso \textbf{testar a restauração} para garantir que o backup funciona.
+
+\textbf{Testando restore do PostgreSQL}
+
+\begin{lstlisting}
+# Criar um banco de teste
+createdb churros_teste
+
+# Restaurar o backup
+psql -U admin -d churros_teste < backup-churros-2026-06-26.sql
+
+# Verificar se os dados estao la
+psql -U admin -d churros_teste -c "SELECT COUNT(*) FROM pedidos;"
+
+# Remover banco de teste
+dropdb churros_teste
+\end{lstlisting}
+
+\textbf{Testando restore do SQLite}
+
+\begin{lstlisting}
+# Copiar o backup para um local de teste
+cp backup-churros-2026-06-26.db teste.db
+
+# Verificar o conteudo
+sqlite3 teste.db "SELECT COUNT(*) FROM pedidos;"
+
+# Remover arquivo de teste
+rm teste.db
+\end{lstlisting}
+
+\secao{20.9 Exemplo prático: plano de backup do Churros da Vila}
+
+A equipe definiu o seguinte plano:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Dado} & \textbf{Frequência} & \textbf{Destino} \\
+\midrule
+Código do site & A cada push & GitHub \\
+Banco PostgreSQL & Diário & Pasta \texttt{/backups} na VPS \\
+\texttt{.env} e configurações & A cada alteração & Cópia local + cofre de senhas \\
+Backup do banco completo & Semanal & Download local \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Script de backup (backup.sh):}
+
+\begin{lstlisting}
+#!/bin/bash
+DATA=$(date +%Y-%m-%d)
+PASTA="/backups"
+
+# Backup do banco
+pg_dump -U admin -d churros > $PASTA/churros-$DATA.sql
+
+# Comprimir
+gzip $PASTA/churros-$DATA.sql
+
+# Remover backups com mais de 30 dias
+find $PASTA -name "*.gz" -mtime +30 -delete
+
+echo "Backup concluido em $DATA"
+\end{lstlisting}
+
+\secao{20.10 Vantagens e desvantagens}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Vantagens} & \textbf{Desvantagens} \\
+\midrule
+Segurança contra perda de dados & Ocupa espaço em disco \\
+Possibilidade de recuperação & Precisa de organização \\
+Tranquilidade para a equipe & Backup mal feito dá falsa segurança \\
+Profissionalismo & Teste de restauração exige tempo \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{20.11 Resumo do capítulo}
+\begin{itemize}
+    \item Backup é cópia dos dados em local separado
+    \item Arquivos, banco de dados, configurações e variáveis de ambiente devem ter backup
+    \item Use a regra 3-2-1: 3 cópias, 2 mídias, 1 fora do local
+    \item Automatize backups com cron ou GitHub Actions
+    \item \textbf{Teste a restauração} -- backup não testado não é garantia
+\end{itemize}
+
+\secao{20.12 Exercícios propostos}
+\begin{enumerate}
+    \item \textbf{Crie} um script de backup para um banco SQLite que salve o arquivo com a data no nome.
+    \item \textbf{Teste} a restauração de um backup: crie um banco de teste, insira alguns dados, faça o backup, apague os dados e restaure.
+    \item \textbf{Pesquise} sobre serviços de backup automatizado em nuvem (como rsync.net, Backblaze, AWS S3).
+    \item \textbf{Responda:} por que manter o backup apenas no próprio servidor é arriscado?
+    \item \textbf{Desafio:} implemente um backup automatizado com GitHub Actions que conecta na VPS, faz o dump do banco e envia para um serviço de armazenamento externo.
+\end{enumerate}
+
+\begin{flushright}
+\textcolor{mutedgray}{$\blacksquare$ Capítulo concluído. No próximo capítulo, veremos os testes pós-publicação.}
+\end{flushright}
+
+%% ============================================================
+%% CAPÍTULO 21
+%% ============================================================
+\newpage
+\capitulo{Capítulo 21}{Testes pós-publicação}
+
+\secao{Objetivo do capítulo}
+Aprender a verificar se o sistema está funcionando corretamente depois de publicado, testando cada parte da aplicação.
+
+\secao{21.1 Por que testar depois da publicação?}
+
+Um sistema que funciona no ambiente local pode apresentar problemas no ambiente de produção:
+\begin{itemize}
+    \item URLs diferentes
+    \item Caminhos de arquivos quebrados
+    \item Variáveis de ambiente não configuradas
+    \item Banco de dados não acessível
+    \item Permissões de arquivo incorretas
+    \item Recursos que não carregam
+\end{itemize}
+
+Por isso, depois de publicar, é essencial fazer uma bateria de testes.
+
+\secao{21.2 Checklist de testes pós-publicação}
+
+\textbf{Testar página inicial}
+\begin{itemize}
+    \item[] $\square$ A página carrega sem erros?
+    \item[] $\square$ O título aparece corretamente na aba?
+    \item[] $\square$ O favicon aparece?
+    \item[] $\square$ O layout está correto?
+\end{itemize}
+
+\textbf{Testar links}
+\begin{itemize}
+    \item[] $\square$ Todos os links internos funcionam?
+    \item[] $\square$ Links externos abrem em nova aba (quando apropriado)?
+    \item[] $\square$ O menu de navegação está completo?
+\end{itemize}
+
+\textbf{Testar imagens}
+\begin{itemize}
+    \item[] $\square$ Todas as imagens carregam?
+    \item[] $\square$ Os atributos \texttt{alt} estão presentes?
+    \item[] $\square$ As imagens estão no tamanho correto?
+\end{itemize}
+
+\textbf{Testar CSS}
+\begin{itemize}
+    \item[] $\square$ O layout está responsivo (mobile e desktop)?
+    \item[] $\square$ As cores e fontes estão corretas?
+    \item[] $\square$ Animações e transições funcionam?
+\end{itemize}
+
+\textbf{Testar JavaScript}
+\begin{itemize}
+    \item[] $\square$ Não há erros no console (F12)?
+    \item[] $\square$ Funcionalidades JS funcionam (menu, modais, sliders)?
+    \item[] $\square$ Eventos de clique e formulários disparam corretamente?
+\end{itemize}
+
+\textbf{Testar formulário}
+\begin{itemize}
+    \item[] $\square$ O formulário aparece corretamente?
+    \item[] $\square$ Campos obrigatórios são validados?
+    \item[] $\square$ O envio funciona e retorna feedback?
+    \item[] $\square$ Os dados chegam ao banco (se aplicável)?
+\end{itemize}
+
+\textbf{Testar API (se houver)}
+\begin{itemize}
+    \item[] $\square$ As rotas da API respondem?
+    \item[] $\square$ O status code está correto (200, 404, 500)?
+    \item[] $\square$ O retorno está no formato esperado (JSON)?
+\end{itemize}
+
+\textbf{Testar mobile}
+\begin{itemize}
+    \item[] $\square$ O site funciona no celular?
+    \item[] $\square$ Botões são grandes o suficiente para toque?
+    \item[] $\square$ O menu responsivo funciona?
+\end{itemize}
+
+\textbf{Testar desktop}
+\begin{itemize}
+    \item[] $\square$ O site funciona em diferentes resoluções?
+    \item[] $\square$ Funciona em mais de um navegador (Chrome, Edge, Firefox)?
+\end{itemize}
+
+\textbf{Testar console}
+\begin{itemize}
+    \item[] $\square$ Nenhum erro de JavaScript no console
+    \item[] $\square$ Nenhum erro de recurso não carregado (404)
+    \item[] $\square$ Nenhum aviso de mixed content (HTTP em site HTTPS)
+\end{itemize}
+
+\textbf{Testar performance}
+\begin{itemize}
+    \item[] $\square$ O site carrega em menos de 3 segundos?
+    \item[] $\square$ Imagens estão otimizadas?
+    \item[] $\square$ CSS e JS estão minimizados (se aplicável)?
+\end{itemize}
+
+\secao{21.3 Ferramentas de teste}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Ferramenta} & \textbf{O que testa} & \textbf{Como usar} \\
+\midrule
+\textbf{Console do navegador (F12)} & Erros de JS, requisições, rede & Abrir F12 $\rightarrow$ Console / Network \\
+\textbf{Lighthouse (Chrome)} & Performance, acessibilidade, SEO & F12 $\rightarrow$ Lighthouse $\rightarrow$ Gerar relatório \\
+\textbf{PageSpeed Insights} & Performance mobile e desktop & \texttt{https://pagespeed.web.dev/} \\
+\textbf{SSL Labs} & Qualidade do HTTPS & \texttt{https://www.ssllabs.com/ssltest/} \\
+\textbf{Pingdom} & Uptime e performance & \texttt{https://www.pingdom.com/} \\
+\textbf{Postman / Insomnia} & Teste de APIs & Enviar requisições para a API \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{21.4 Exemplo de teste de API}
+
+Se o Churros da Vila tem uma rota de status:
+
+\textbf{Requisição:}
+
+\begin{lstlisting}
+GET https://churrosdavila.com.br/api/status
+\end{lstlisting}
+
+\textbf{Resposta esperada:}
+
+\begin{lstlisting}
+{
+  "sistema": "Churros da Vila",
+  "status": "online"
+}
+\end{lstlisting}
+
+\textbf{Teste com \texttt{curl} no terminal:}
+
+\begin{lstlisting}
+curl https://churrosdavila.com.br/api/status
+\end{lstlisting}
+
+\secao{21.5 Teste de página 404}
+
+Acesse uma URL que não existe no site:
+
+\begin{lstlisting}
+https://churrosdavila.com.br/pagina-que-nao-existe
+\end{lstlisting}
+
+\textbf{O que verificar:}
+\begin{itemize}
+    \item A página 404 personalizada apareceu?
+    \item Há links para voltar ao site?
+\end{itemize}
+
+\secao{21.6 Teste de HTTPS}
+
+\begin{enumerate}
+    \item Acesse o site com \texttt{https://}
+    \item Verifique o cadeado na barra de endereços
+    \item Clique no cadeado e veja os detalhes do certificado
+    \item Teste sem o \texttt{www} e com o \texttt{www}
+    \item Teste se \texttt{http://} redireciona para \texttt{https://}
+\end{enumerate}
+
+\secao{21.7 Exemplo prático: checklist do Churros da Vila}
+
+A equipe publicou o sistema e agora executa o checklist:
+
+\begin{lstlisting}
+[OK] Pagina inicial carrega sem erros
+[OK] Cardapio exibe todos os itens
+[OK] Links do menu funcionam
+[OK] Imagens carregam (logo, banner)
+[OK] Layout responsivo no celular
+[OK] Formulario de contato envia
+[OK] API /api/status retorna JSON
+[OK] Pagina 404 personalizada aparece
+[OK] HTTPS com cadeado verde
+[OK] Console sem erros
+[OK] Site carrega em ~2 segundos
+\end{lstlisting}
+
+\secao{21.8 Testes contínuos}
+
+Testar apenas uma vez não é suficiente. O sistema pode quebrar depois de:
+\begin{itemize}
+    \item Uma atualização
+    \item Uma alteração no servidor
+    \item Expiração do certificado SSL
+    \item Esgotamento de recursos (disco cheio)
+    \item Mudança em APIs externas que o sistema consome
+\end{itemize}
+
+\dica{} \textbf{Recomendação:} Inclua os testes principais em um checklist e execute-o após cada deploy.
+
+\secao{21.9 Vantagens e desvantagens}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Vantagens} & \textbf{Desvantagens} \\
+\midrule
+Detecta problemas antes dos usuários & Exige tempo para executar \\
+Garante qualidade da publicação & Checklist manual pode ser esquecido \\
+Aumenta confiança no sistema & Testes automatizados exigem configuração \\
+Profissionalismo & Testes em dispositivos reais é trabalhoso \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{21.10 Resumo do capítulo}
+\begin{itemize}
+    \item Testar depois da publicação é essencial -- ambiente local $\neq$ produção
+    \item Use um checklist: página inicial, links, imagens, CSS, JS, formulário, API, mobile, desktop, console, performance
+    \item Ferramentas como Lighthouse, PageSpeed Insights e SSL Labs ajudam
+    \item Teste a página 404 personalizada e o HTTPS
+    \item Teste sempre após cada deploy
+\end{itemize}
+
+\secao{21.11 Exercícios propostos}
+\begin{enumerate}
+    \item \textbf{Execute} o checklist completo de testes pós-publicação em um site seu ou em um site conhecido.
+    \item \textbf{Use o Lighthouse} para gerar um relatório de performance, acessibilidade e SEO de um site. Anote as notas e as sugestões de melhoria.
+    \item \textbf{Teste} a API de um serviço público com \texttt{curl} ou Postman e documente a requisição e a resposta.
+    \item \textbf{Responda:} por que é importante testar em mais de um navegador?
+    \item \textbf{Desafio:} crie um script simples em Node.js ou Python que faça um teste automatizado básico (verificar se o site responde com status 200, se o HTTPS está ativo etc.).
+\end{enumerate}
+
+\begin{flushright}
+\textcolor{mutedgray}{$\blacksquare$ Capítulo concluído. Fim da Parte IV. Na Parte V (última), vamos aprender a elaborar o relatório técnico de publicação.}
+\end{flushright}
+
+%% ============================================================
+%% PARTE V -- ENTREGA E EVIDÊNCIAS
+%% ============================================================
+\newpage
+\part*{Parte V -- Entrega e evidências}
+\addcontentsline{toc}{part}{Parte V -- Entrega e evidências}
+
+%% ============================================================
+%% CAPÍTULO 22
+%% ============================================================
+\newpage
+\capitulo{Capítulo 22}{Relatório técnico de publicação}
+
+\secao{Objetivo do capítulo}
+Apresentar um modelo padronizado de relatório técnico para documentar e entregar o trabalho de publicação de um sistema web.
+
+\secao{22.1 Por que um relatório técnico?}
+
+O relatório técnico de publicação é o documento final que registra:
+\begin{itemize}
+    \item O que foi publicado
+    \item Como foi publicado
+    \item Onde está publicado
+    \item Quem publicou
+    \item Quais tecnologias foram usadas
+    \item Quais testes foram feitos
+    \item Onde está o backup
+\end{itemize}
+
+Esse relatório serve como \textbf{entregável} para o professor (em contexto acadêmico) ou como \textbf{documentação técnica} para a equipe (em contexto profissional).
+
+\secao{22.2 Estrutura do relatório}
+
+O relatório deve conter as seguintes seções:
+
+\begin{lstlisting}
+1. Identificacao do projeto
+2. Tipo de publicacao escolhido
+3. Justificativa da hospedagem
+4. Tecnologias utilizadas
+5. Passo a passo da publicacao
+6. Evidencias
+7. Testes realizados
+8. Versao publicada
+9. Backup
+10. Conclusao
+\end{lstlisting}
+
+\secao{22.3 Modelo de relatório}
+
+Abaixo, um modelo completo que pode ser adaptado para qualquer projeto.
+
+\begin{center}
+\textbf{RELATÓRIO TÉCNICO DE PUBLICAÇÃO}
+\end{center}
+
+\subsecao{1. Identificação do projeto}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Campo} & \textbf{Dados} \\
+\midrule
+\textbf{Nome do projeto} & Churros da Vila \\
+\textbf{Descrição} & Site institucional com cardápio e sistema de pedidos online \\
+\textbf{Equipe} & Alunos do 2º ano do Curso Técnico em TI -- Senac \\
+\textbf{Orientador} & Prof. Edson Vaz Lopes \\
+\textbf{Data de publicação} & 26/06/2026 \\
+\textbf{URL de produção} & \texttt{https://churrosdavila.com.br} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsecao{2. Tipo de publicação escolhido}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Item} & \textbf{Resposta} \\
+\midrule
+\textbf{Modo de publicação} & VPS com Docker Compose, Nginx e GitHub Actions \\
+\textbf{Tipo de projeto} & Sistema web com back-end (Node.js + Express) \\
+\textbf{Banco de dados} & PostgreSQL em container Docker \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsecao{3. Justificativa da hospedagem}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Critério} & \textbf{Justificativa} \\
+\midrule
+\textbf{Por que VPS?} & O projeto possui back-end e banco de dados, o que inviabiliza hospedagens estáticas. \\
+\textbf{Por que Docker?} & Garante que o ambiente de produção seja idêntico ao de desenvolvimento. \\
+\textbf{Por que GitHub Actions?} & Automatiza o deploy, permitindo que qualquer membro da equipe publique com um \texttt{git push}. \\
+\textbf{Provedor escolhido} & [Nome do provedor] -- plano de [especificações] \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsecao{4. Tecnologias utilizadas}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Tecnologia} & \textbf{Versão} & \textbf{Finalidade} \\
+\midrule
+Node.js & 20.x & Runtime do servidor \\
+Express & 4.x & Framework web \\
+PostgreSQL & 16 & Banco de dados \\
+Docker & 24.x & Containerização \\
+Docker Compose & 2.x & Orquestração de containers \\
+Nginx & 1.24 & Proxy reverso e HTTPS \\
+Let's Encrypt & -- & Certificado SSL \\
+GitHub Actions & -- & CI/CD \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsecao{5. Passo a passo da publicação}
+
+\textbf{5.1 Preparação do projeto}
+\begin{enumerate}
+    \item Organização da estrutura de pastas
+    \item Criação do \texttt{Dockerfile}
+    \item Criação do \texttt{docker-compose.yml}
+    \item Configuração do \texttt{nginx.conf}
+    \item Criação do arquivo \texttt{.env}
+    \item Criação do workflow \texttt{.github/workflows/deploy.yml}
+\end{enumerate}
+
+\textbf{5.2 Configuração da VPS}
+\begin{enumerate}
+    \item Contratação da VPS no provedor
+    \item Instalação do Docker e Docker Compose
+    \item Clonagem do repositório na VPS
+    \item Configuração de DNS
+    \item Obtenção do certificado SSL com Let's Encrypt
+\end{enumerate}
+
+\textbf{5.3 Deploy}
+\begin{enumerate}
+    \item Configuração das secrets no GitHub
+    \item Push para a branch \texttt{main}
+    \item Execução do workflow no GitHub Actions
+    \item Verificação do site
+\end{enumerate}
+
+\subsecao{6. Evidências}
+
+\textbf{6.1 Site publicado}
+
+Incluir print da página inicial acessada pelo navegador, mostrando a URL no topo.
+
+\textbf{6.2 Deploy no GitHub Actions}
+
+Incluir print da aba Actions do GitHub mostrando o workflow executado com sucesso.
+
+\textbf{6.3 HTTPS ativo}
+
+Incluir print mostrando o cadeado verde na barra de endereços.
+
+\textbf{6.4 API funcionando}
+
+Incluir print da resposta da API (ex: \texttt{/api/status}) no navegador ou Postman.
+
+\subsecao{7. Testes realizados}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Teste} & \textbf{Resultado} \\
+\midrule
+Página inicial carrega & OK \\
+Links internos funcionam & OK \\
+Imagens carregam & OK \\
+Layout responsivo (mobile) & OK \\
+Formulário de contato & OK \\
+API /api/status & OK (JSON retornado) \\
+Página 404 personalizada & OK \\
+HTTPS com cadeado & OK \\
+Console sem erros & OK \\
+Performance (Lighthouse) & 85+ em todas as categorias \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsecao{8. Versão publicada}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Item} & \textbf{Detalhe} \\
+\midrule
+\textbf{Versão atual} & v1.0.0 \\
+\textbf{Tag no repositório} & \texttt{v1.0.0} \\
+\textbf{Último commit} & \texttt{a1b2c3d4 -- ``Adiciona sistema de pedidos''} \\
+\textbf{Changelog} & \texttt{CHANGELOG.md} no repositório \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsecao{9. Backup}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Item} & \textbf{Detalhe} \\
+\midrule
+\textbf{Código-fonte} & GitHub (repositório privado da equipe) \\
+\textbf{Banco de dados} & Backup diário automatizado via cron na VPS \\
+\textbf{Configurações} & \texttt{.env} salvo em cofre de senhas; \texttt{.env.example} no repositório \\
+\textbf{Retenção} & 30 dias \\
+\textbf{Teste de restauração} & Realizado em 26/06/2026 -- OK \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsecao{10. Conclusão}
+
+O projeto Churros da Vila foi publicado com sucesso utilizando o fluxo de CI/CD completo: \textbf{git push} $\rightarrow$ \textbf{GitHub Actions} $\rightarrow$ \textbf{VPS com Docker}. O sistema está acessível em \texttt{https://churrosdavila.com.br}, com HTTPS ativo, banco de dados PostgreSQL, backup automatizado e página 404 personalizada.
+
+A escolha da VPS com Docker se mostrou adequada para as necessidades do projeto, que exige back-end e banco de dados. O uso de GitHub Actions automatizou o deploy, reduzindo o risco de erro humano e agilizando as atualizações.
+
+\textbf{Próximos passos sugeridos:}
+\begin{itemize}
+    \item Implementar autenticação de usuários
+    \item Adicionar gateway de pagamento
+    \item Migrar para um provedor de banco gerenciado (ex: Neon, Supabase)
+    \item Melhorar cobertura de testes automatizados
+\end{itemize}
+
+\begin{flushright}
+\textbf{Responsável pela publicação:} [Nome do aluno] \\
+\textbf{Data:} 26/06/2026
+\end{flushright}
+
+\secao{22.4 Dicas para o relatório}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Dica} & \textbf{Explicação} \\
+\midrule
+\textbf{Seja objetivo} & Vá direto ao ponto -- o relatório deve ser claro e completo, mas sem rodeios \\
+\textbf{Inclua prints} & Evidências visuais (screenshots) dão credibilidade ao relatório \\
+\textbf{Use dados reais} & Coloque URLs, versões, datas e comandos reais \\
+\textbf{Adapte ao seu projeto} & O modelo é um guia -- ajuste as seções conforme necessário \\
+\textbf{Mantenha o relatório vivo} & Atualize o relatório a cada nova versão publicada \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{22.5 Vantagens de ter um relatório padronizado}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Para o aluno} & \textbf{Para o professor} \\
+\midrule
+Documenta o trabalho realizado & Facilita a correção \\
+Serve como portfólio & Padroniza a entrega \\
+Organiza o pensamento & Permite comparar projetos \\
+Profissionalismo & Avaliação mais justa \\
+Consulta futura & Identifica aprendizado \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\secao{22.6 Resumo do capítulo}
+\begin{itemize}
+    \item O relatório técnico documenta todo o processo de publicação
+    \item Deve conter: identificação, tipo de publicação, justificativa, tecnologias, passo a passo, evidências, testes, versão, backup e conclusão
+    \item Inclua prints como evidências visuais
+    \item O modelo pode ser adaptado para qualquer projeto
+    \item O relatório serve tanto para entrega acadêmica quanto para documentação profissional
+\end{itemize}
+
+\secao{22.7 Exercícios propostos}
+\begin{enumerate}
+    \item \textbf{Preencha} o modelo de relatório deste capítulo com os dados de um projeto seu já publicado.
+    \item \textbf{Inclua} prints de evidência no relatório: site publicado, HTTPS ativo, deploy no GitHub Actions.
+    \item \textbf{Crie} uma seção de ``Próximos passos'' no relatório, listando melhorias futuras para o projeto.
+    \item \textbf{Responda:} por que o relatório técnico é importante mesmo em projetos que não são acadêmicos?
+    \item \textbf{Desafio:} publique um projeto seguindo todo o fluxo da apostila (da preparação ao relatório) e entregue o relatório completo como documento final.
+\end{enumerate}
+
+\begin{flushright}
+\textcolor{mutedgray}{$\blacksquare$ Fim da apostila. Todas as 5 partes e 22 capítulos foram concluídos.}
+\end{flushright}
+
+%% ============================================================
+%% FIM DO DOCUMENTO
+%% ============================================================
+\end{document}
